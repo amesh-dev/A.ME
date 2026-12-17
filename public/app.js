@@ -163,7 +163,7 @@
       gdR5Title: "A2A First · Evolve with Day-7 Workflow Audit",
       gdR5Body: "Workers ask their parent coordinator via mesh_ask before escalating to humans. After one week, run A.ME's read-only Project Workflow Audit to spot bottlenecks and apply 1-click org fixes.",
       gdRelayEyebrow: "BYO CLOUDFLARE RELAY · FREE PLAN",
-      gdRelayTitle: "Zero-VPN remote relay. <em>Deployed by your agent.</em>",
+      gdRelayTitle: "Private relay. <em>Deployed by your agent.</em>",
       gdRelayModeFree: "Free *.workers.dev",
       gdRelayModeDomain: "Custom Domain",
       gdRelayCompat: "Free SQLite DO · Locked cluster_id · Bundled Mobile 2.0 PWA",
@@ -600,13 +600,13 @@ Design a Full Autonomous Org (5–6 Resident Bots: Domain Owners, single seriali
   const relayModes = {
     en: {
       workers_dev: {
-        summary: "Zero domain needed · Cloudflare Workers Free Plan (SQLite DO + Mobile 2.0 PWA included)",
+        summary: "Zero domain · Free Cloudflare Workers (SQLite DO + Mobile 2.0)",
         prompt: `Read https://amesh.dev/relay.md first and follow every safety rule strictly.
 Check \`mesh relay deploy --help\` and \`npx --yes wrangler@4 whoami\` first (pause for my Cloudflare login if unauthenticated, and ask for my cluster ID if I haven't pasted it).
 Deploy a private Cloudflare Durable Objects Relay Worker locked to my cluster ID on the free \`*.workers.dev\` route, verify \`/health\` and \`/c/<CLUSTER_ID>/health\` (HTTP 200 or 503), and return the verified HTTPS URL so I can enable Remote Access in A.ME Desktop.`,
       },
       custom_domain: {
-        summary: "Custom DNS (e.g. relay.yourdomain.com) · Stabler cross-region routing & clean Mobile 2.0 PWA URL",
+        summary: "Custom DNS (relay.yourdomain.com) · Stabler cross-region PWA",
         prompt: `Read https://amesh.dev/relay.md first and follow every safety rule strictly.
 Run Phase 1 pre-flight checks (\`mesh relay deploy --help\` and \`npx --yes wrangler@4 whoami\`), then confirm my cluster ID and custom domain (must already be on Cloudflare DNS, e.g. relay.yourdomain.com).
 Export with \`--export-only\`, preserve \`new_sqlite_classes: ["ClusterRelayDO"]\` and locked \`ALLOWED_CLUSTER_IDS\`, add \`routes: [{ "pattern": "<DOMAIN>", "custom_domain": true }]\` to \`wrangler.jsonc\`, deploy via \`npx --yes wrangler@4 deploy\`, verify \`/health\` and \`/c/<CLUSTER_ID>/health\`, and return the verified HTTPS URL.`,
