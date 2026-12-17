@@ -13,7 +13,7 @@
   <meta property="og:description" content="Unite Antigravity, Codex &amp; Claude Code across your machines — live from desktop to pocket with end-to-end encryption." />
   <meta property="og:image" content="https://amesh.dev/assets/art/showcase-swarm.png" />
   <meta property="og:url" content="https://amesh.dev" />
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <header class="navigation">
@@ -27,14 +27,14 @@
           <a href="#preview" data-i18n="navControlPlane">Control Plane</a>
           <a href="#inside" data-i18n="navInside">Capabilities</a>
           <a href="#proof" data-i18n="navProof">Autonomy</a>
-          <a href="#companion" data-i18n="navCli">CLI &amp; Deploy</a>
+          <a href="/guide" data-i18n="navGuide">Quickstart</a>
           <a href="/changelog" data-i18n="navChangelog">Changelog</a>
         </nav>
         <a href="https://github.com/wp3xpp/A.ME" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
         </a>
         <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">中文</button>
-        <a id="nav-download-btn" href="/updates/download/v0.4.1/A.ME-0.4.1-arm64.dmg" class="btn-pill btn-pill-sm">
+        <a id="nav-download-btn" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill btn-pill-sm">
           <span data-i18n="navDownload">Download</span>
           <span class="btn-arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -62,7 +62,7 @@
           Unite Antigravity, Codex &amp; Claude Code across your machines — live from desktop to pocket.
         </p>
         <div class="cta-ring">
-          <a id="primary-download-btn" href="/updates/download/v0.4.1/A.ME-0.4.1-arm64.dmg" class="btn-pill">
+          <a id="primary-download-btn" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill">
             <span id="hero-cta-label" data-i18n="heroCta">Download for macOS</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -76,6 +76,10 @@
           <a href="#preview" class="hero-scroll">
             <span data-i18n="heroScroll">A look inside</span>
             <span aria-hidden="true">↓</span>
+          </a>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <a href="/guide" class="hero-scroll">
+            <span data-i18n="heroMigrateLink">Migrate existing repo →</span>
           </a>
           <span class="meta-sep" aria-hidden="true">·</span>
           <a href="https://github.com/wp3xpp/A.ME" target="_blank" rel="noopener" class="hero-scroll">
@@ -499,7 +503,7 @@
             macOS desktop out of the box. Pair Mac mini, Linux hosts, and BYO Cloudflare relay in one line.
           </p>
 
-          <a id="dl-mac-arm64-dmg" href="/updates/download/v0.4.1/A.ME-0.4.1-arm64.dmg" class="btn-pill">
+          <a id="dl-mac-arm64-dmg" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill">
             <span data-i18n="dlDmgCta">Download for macOS (Apple Silicon)</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -507,15 +511,15 @@
           </a>
 
           <div class="dl-secondary-row">
-            <a id="dl-mac-arm64-zip" href="/updates/download/v0.4.1/A.ME-0.4.1-arm64-mac.zip" class="ghost-badge">
+            <a id="dl-mac-arm64-zip" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64-mac.zip" class="ghost-badge">
               <span data-i18n="dlZip">Archive (.zip)</span>
             </a>
-            <a href="/changelog" class="ghost-badge">
-              <span id="comp-ver-badge" class="mono">v0.4.1</span>
-              <span data-i18n="dlChangelog">Changelog →</span>
+            <a href="/guide" class="ghost-badge">
+              <span data-i18n="dlGuideLink">Quickstart &amp; Migration →</span>
             </a>
-            <a href="https://github.com/wp3xpp/A.ME/issues" target="_blank" rel="noopener" class="ghost-badge">
-              <span data-i18n="dlFeedback">Issues ↗</span>
+            <a href="/changelog" class="ghost-badge">
+              <span id="comp-ver-badge" class="mono">v1.0.0</span>
+              <span data-i18n="dlChangelog">Changelog →</span>
             </a>
           </div>
 
@@ -574,7 +578,7 @@
           Your next build starts <em class="accent-shimmer">with A.ME.</em>
         </h2>
         <div class="cta-ring">
-          <a id="final-download-btn" href="/updates/download/v0.4.1/A.ME-0.4.1-arm64.dmg" class="btn-pill">
+          <a id="final-download-btn" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill">
             <span data-i18n="heroCta">Download for macOS</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -593,9 +597,10 @@
       </a>
       <div class="footer-links">
         <span>© 2026 A.ME · amesh.dev</span>
+        <a href="/guide" data-i18n="navGuide">Quickstart</a>
+        <a href="/migrate.md">migrate.md</a>
         <a href="/changelog" data-i18n="navChangelog">Changelog</a>
         <a href="/install.sh">install.sh</a>
-        <a href="/updates/latest.json">latest.json</a>
       </div>
       <div class="footer-links">
         <a href="https://github.com/wp3xpp/A.ME" target="_blank" rel="noopener">GitHub ↗</a>
@@ -604,6 +609,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=10"></script>
+  <script src="/app.js?v=11"></script>
 </body>
 </html>

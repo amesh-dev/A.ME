@@ -7,6 +7,7 @@
       navControlPlane: "Control Plane",
       navInside: "Capabilities",
       navProof: "Autonomy",
+      navGuide: "Quickstart",
       navCli: "CLI & Deploy",
       navChangelog: "Changelog",
       navDownload: "Download",
@@ -15,6 +16,7 @@
       heroCta: "Download for macOS",
       heroTrust: "Local-first · BYO subscriptions · Zero-VPN E2EE",
       heroScroll: "A look inside",
+      heroMigrateLink: "Migrate existing repo →",
       heroGithub: "GitHub ↗",
       stageTitle: "One live graph. <em>Desk to pocket.</em>",
       stageTab0: "Neural Graph",
@@ -103,6 +105,7 @@
       compLead: "macOS desktop out of the box. Pair Mac mini, Linux hosts, and BYO Cloudflare relay in one line.",
       dlDmgCta: "Download for macOS (Apple Silicon)",
       dlZip: "Archive (.zip)",
+      dlGuideLink: "Quickstart & Migration →",
       dlChangelog: "Changelog →",
       dlFeedback: "Issues ↗",
       dlLinuxLabel: "Linux / headless node CLI",
@@ -116,11 +119,69 @@
       clTitle: "Every release. <em>Every improvement.</em>",
       clLoading: "Loading releases…",
       clEmpty: "No releases published yet.",
+      gdEyebrow: "QUICKSTART & PROJECT MIGRATION",
+      gdTitle: 'Move your repo onto A.ME.<br /><em class="accent-shimmer">Let your agent do the wiring.</em>',
+      gdLead: "Skip manual bot setup. Hand our machine-readable protocol to Antigravity, Claude Code, or Codex — it audits your repo, proposes your org, and deploys after you approve.",
+      gdHeroCta: "Copy Migration Prompt",
+      gdRawSpec: "View /migrate.md ↗",
+      gdS1Eyebrow: "BASE TOPOLOGY · 3 MIN",
+      gdS1Title: "Start on one Mac. <em>Assign roles as you grow.</em>",
+      gdNodeOpen: "OPEN SCHEDULING",
+      gdNodeCollab: "COLLAB ONLY",
+      gdS1Card1Title: "Always-on Compute Host",
+      gdS1Card1Body: "Set to Open with high concurrency (16–20 slots). Hosts 24/7 resident bots, cron monitors, and parallel Git worktree workers.",
+      gdS1Card2Title: "Daily Driver Laptop",
+      gdS1Card2Body: "Set to Collaborate Only so background waves never heat your laptop. Close the lid to hand off live sessions in 1 click, then pull back anytime.",
+      gdS1Tip: "Single Mac? Just launch A.ME.app — your local node bootstraps automatically, and you can pair an always-on host later without reconfiguring bots.",
+      gdS2Eyebrow: "AGENT-FIRST MIGRATION · RECOMMENDED",
+      gdS2Title: "Paste one prompt. <em>Migrate your repo.</em>",
+      gdTierLite: "Lite · 2 Bots",
+      gdTierStd: "Standard · 4 Bots",
+      gdTierFull: "Full Org · 6 Bots",
+      gdCompat: "Works in Antigravity · Claude Code · Codex · A.ME",
+      gdPromptLabel: "PROMPT FOR YOUR EXISTING AGENT",
+      gdCopyPrompt: "Copy Prompt",
+      gdRail1Title: "Read-only Audit",
+      gdRail1Body: "Reads AGENTS.md, CI/deploy scripts, and cluster status.",
+      gdRail2Title: "Blueprint Approval",
+      gdRail2Body: "Presents roles, A2A routes & crons — zero blind changes.",
+      gdRail3Title: "Auto Provision",
+      gdRail3Body: "Spawns resident coordinators, memory rules & schedules.",
+      gdRail4Title: "Pilot Run",
+      gdRail4Body: "Verifies 1 real issue end-to-end before 24/7 cruise.",
+      gdS3Eyebrow: "PRODUCTION GUARDRAILS",
+      gdS3Title: "Five rules that keep <em>swarms fast and clean.</em>",
+      gdR1Title: "Zero Blocking Pre-Merge Gates",
+      gdR1Body: "Domain Owners design, dispatch workers, and review diffs directly. Architecture audits run asynchronously on a schedule — never blocking every PR.",
+      gdR2Title: "Single Serialized Release Lock",
+      gdR2Body: "Code at 20× concurrency, but funnel all production deploys through one Gatekeeper with soak checks so stale builds never overwrite live releases.",
+      gdR3Title: "Tiered Models for Cost & Speed",
+      gdR3Body: "Keep flagship reasoning models for Owners and hard debugging; run child workers on fast, balanced tiers so routine tasks never burn premium quota.",
+      gdR4Title: "Hot Memory Hygiene (≤ 16 KB)",
+      gdR4Body: "Keep each resident bot's SOUL.md and active memory concise; rotate closed issues and old incident logs into memory/archive/ automatically.",
+      gdR5Title: "A2A First · Evolve with Day-7 Workflow Audit",
+      gdR5Body: "Workers ask their parent coordinator via mesh_ask before escalating to humans. After one week, run A.ME's read-only Project Workflow Audit to spot bottlenecks and apply 1-click org fixes.",
+      gdS4Eyebrow: "POCKET DECK & DAILY RHYTHM",
+      gdS4Title: "Take it mobile. <em>Run it in four habits.</em>",
+      gdMobPill: "MOBILE 2.0 · ZERO VPN",
+      gdMobTitle: "30-Second Phone Pairing for Everyone",
+      gdMobStep1: "<strong>Admin enables Remote Access once</strong> in Cluster Hub (BYO Cloudflare DO relay) and sets Google / GitHub / Apple OAuth.",
+      gdMobStep2: "<strong>Any member opens Mobile in Desktop</strong>, signs in to bind their identity, and scans their personal QR code — no admin hand-holding needed.",
+      gdMobStep3: "<strong>Toggle bot visibility anytime</strong> between <code>Private</code> and <code>LAN Visible</code>; private sessions stay isolated while shared bots collaborate over A2A.",
+      gdRhythmPill: "DAILY WORKFLOW",
+      gdRhythmTitle: "Four Habits That Replace Micromanagement",
+      gdHabit1: "<strong>Invoke from anywhere:</strong> Call <code>$agentmesh</code> right inside Antigravity, Claude Code, or Codex to offload work to your always-on host.",
+      gdHabit2: "<strong>1-click Handoff:</strong> Leaving your desk? Transfer active sessions to Mac mini with full context and schedules intact.",
+      gdHabit3: "<strong>Approve on the go:</strong> Only genuine human decisions ping your phone over X25519 E2EE — tap approve or reply by voice.",
+      gdHabit4: "<strong>Weekly Org Audit:</strong> Run read-only Project Workflow Audit to prune zombie bots, rebalance owners, and tighten release gates.",
+      gdCloseEyebrow: "READY TO MIGRATE",
+      gdCloseTitle: 'Hand it to your agent. <em class="accent-shimmer">Ship overnight.</em>',
     },
     zh: {
       navControlPlane: "控制面",
       navInside: "核心能力",
       navProof: "自主进化",
+      navGuide: "快速上手",
       navCli: "CLI 与部署",
       navChangelog: "更新日志",
       navDownload: "下载",
@@ -129,6 +190,7 @@
       heroCta: "下载 macOS 版",
       heroTrust: "本地优先 · 复用已有订阅 · 零 VPN 端到端加密",
       heroScroll: "一探究竟",
+      heroMigrateLink: "已有项目迁移指南 →",
       heroGithub: "GitHub ↗",
       stageTitle: "一张星图，<em>双端同频。</em>",
       stageTab0: "神经星图",
@@ -217,6 +279,7 @@
       compLead: "macOS 桌面端开箱即用，Mac mini、Linux 节点与自建中继一行接入。",
       dlDmgCta: "下载 macOS 版 (Apple Silicon)",
       dlZip: "下载 .zip 归档",
+      dlGuideLink: "快速上手与迁移 →",
       dlChangelog: "更新日志 →",
       dlFeedback: "问题反馈 ↗",
       dlLinuxLabel: "Linux / 无头服务器节点一键安装",
@@ -224,12 +287,69 @@
       closeEyebrow: "为多机并行研发而生",
       closeTitle: '下一次交付，从 <em class="accent-shimmer">A.ME</em> 开始。',
       footerIssues: "问题反馈 ↗",
-      copy: "Copy",
+      copy: "复制",
       copied: "已复制",
       clEyebrow: "版本历史",
       clTitle: "每一次发布，<em>每一处进化。</em>",
       clLoading: "正在加载版本列表…",
       clEmpty: "暂未发布版本。",
+      gdEyebrow: "快速上手与项目迁移",
+      gdTitle: '把已有项目迁进 A.ME。<br /><em class="accent-shimmer">直接让你的 Agent 来干。</em>',
+      gdLead: "不用手写一堆 Bot Prompt。把下方迁移指令复制给 Antigravity、Claude Code 或 Codex——它会自动体检仓库、输出组织方案等你拍板，确认后一键落地常驻团队。",
+      gdHeroCta: "复制 Agent 迁移指令",
+      gdRawSpec: "查看纯文本 /migrate.md ↗",
+      gdS1Eyebrow: "算力底座 · 3 分钟定型",
+      gdS1Title: "从一台 Mac 起步，<em>双机各司其职。</em>",
+      gdNodeOpen: "公用调度",
+      gdNodeCollab: "仅协作，不接调度",
+      gdS1Card1Title: "常驻算力底座",
+      gdS1Card1Body: "设为「公用调度」并给足并发槽位（16–20）。专职承载 24/7 常驻 Bot 团队、定时巡检与隔离 Git worktree 并行 Worker。",
+      gdS1Card2Title: "随身主力笔记本",
+      gdS1Card2Body: "设为「仅协作，不接调度」，后台重活不抢本机算力保持静音。下班合盖一键交班给常驻机，开盖随时无缝收班。",
+      gdS1Tip: "只有一台 Mac 也能直接用：打开 A.ME.app 即自动拉起本机节点；日后添置 Mac mini 或 Linux 服务器时一行入网，无需重写任何 Bot。",
+      gdS2Eyebrow: "AGENT 优先迁移 · 强烈推荐",
+      gdS2Title: "粘贴一句指令，<em>让 Agent 自动迁移老项目。</em>",
+      gdTierLite: "轻量档 · 2 Bot",
+      gdTierStd: "标准工程 · 4 Bot",
+      gdTierFull: "全自治生产 · 6 Bot",
+      gdCompat: "支持 Antigravity · Claude Code · Codex · A.ME 会话",
+      gdPromptLabel: "直接复制发给你当前的 AI Agent",
+      gdCopyPrompt: "复制迁移指令",
+      gdRail1Title: "只读体检仓库",
+      gdRail1Body: "自动读取 AGENTS.md、测试发布脚本与集群算力余量。",
+      gdRail2Title: "出方案等你拍板",
+      gdRail2Body: "列出角色分工、A2A 流向与定时频率，确认前零改动。",
+      gdRail3Title: "一键落地常驻团队",
+      gdRail3Body: "自动创建常驻 Coordinator、记忆瘦身规范与定时巡检。",
+      gdRail4Title: "试跑首单验收",
+      gdRail4Body: "选一个低风险任务跑通闭环，确认无误再转入全自动。",
+      gdS3Eyebrow: "实战踩坑提炼",
+      gdS3Title: "五条黄金法则，<em>少走半个月弯路。</em>",
+      gdR1Title: "不设阻塞式前置审批",
+      gdR1Body: "模块 Owner 自主出方案、派发子 Worker 并做 Diff Review；架构审计只做定期非阻塞全局巡检，绝不卡住每个 PR。",
+      gdR2Title: "发版收口到单一串行锁",
+      gdR2Body: "编码可以 20 并发提速，但线上发布必须收口到唯一的 Release Gatekeeper 串行合批与浸泡验收，彻底杜绝并发旧版覆盖。",
+      gdR3Title: "高难与子 Worker 模型分层",
+      gdR3Body: "旗舰推理模型留给 Owner 与复杂排障；子 Worker 默认走轻量/平衡档位并行推进，避免杂活烧光高难额度。",
+      gdR4Title: "热记忆瘦身护栏（≤ 16 KB）",
+      gdR4Body: "常驻 Bot 的 SOUL.md 与热态记忆严控上限，已关单与历史流水每次定期归档进 memory/archive/，防止上下文膨胀降智。",
+      gdR5Title: "先 A2A 协同 · 第 7 天跑工作流诊断进化",
+      gdR5Body: "子 Worker 遇边界疑问优先用 mesh_ask 问父级 Owner，不要动辄弹人工阻塞；跑满一周点开 A.ME 内置只读「工作流诊断」，按真实数据一键增删改角色。",
+      gdS4Eyebrow: "掌上接管与日常节奏",
+      gdS4Title: "30 秒连手机，<em>养成四个高效习惯。</em>",
+      gdMobPill: "手机端 2.0 · 零 VPN",
+      gdMobTitle: "人人自助扫码，把集群装进口袋",
+      gdMobStep1: "<strong>管理员一次开启异地远程连接</strong>（BYO Cloudflare DO 中继）并配好 Google / GitHub / Apple OAuth。",
+      gdMobStep2: "<strong>所有普通成员自己在桌面端点「手机端」</strong>，登录绑定账号后自动出码，手机扫码即连，无需找管理员。",
+      gdMobStep3: "<strong>Bot 可见性随时可切</strong>：可在<code>私有</code>与<code>内网可见</code>间一键切换，私人探索隔离不互扰，公共 Bot 照常 A2A 协同。",
+      gdRhythmPill: "日常工作流",
+      gdRhythmTitle: "代替逐行盯 PR 的 4 个高频动作",
+      gdHabit1: "<strong>随处跨机调起：</strong>在 Antigravity、Claude Code 或 Codex 里直接提 <code>$agentmesh</code>，把重活甩给常驻机。",
+      gdHabit2: "<strong>下班一键交班：</strong>离开工位前点交班，运行中的上下文与定时任务无损转交 Mac mini 彻夜推进。",
+      gdHabit3: "<strong>出门手机秒批：</strong>只有真正需要拍板的业务问题会经 X25519 加密推送到手机，点一下批准或语音回复即可。",
+      gdHabit4: "<strong>每周组织诊断：</strong>用只读「工作流诊断」清理僵尸 Bot、均衡 Owner 负载，让团队越跑越稳。",
+      gdCloseEyebrow: "马上开始迁移",
+      gdCloseTitle: '把协议交给 Agent，<em class="accent-shimmer">今晚就跑起来。</em>',
     },
   };
   dict.zh.copy = "复制";
@@ -368,6 +488,107 @@
     linux: `$ curl -fsSL https://amesh.dev/install.sh | sh\n$ mesh join --token join_8f2a...c91d --name "gpu-box"\n✓ Headless node online · 0 ports exposed`,
   };
 
+  const migrateTiers = {
+    en: {
+      lite: {
+        summary: "2 Resident Bots · Solo or small single-repo projects",
+        roles: [
+          ["Coordinator", "is-indigo", "Delivery Owner", "Triages issues, spawns isolated workers, reviews & merges PRs."],
+          ["24/7 Cron", "is-rose", "Ops & QA Watchdog", "Watches CI/logs, catches regressions, alerts Owner over A2A."],
+        ],
+        prompt: `Read https://amesh.dev/migrate.md and run \`mesh skill\` first.
+Then perform a read-only audit of this repository (AGENTS.md/CLAUDE.md, scripts, CI, tests, and \`mesh status --json\`).
+Propose a Lite (2-Bot: Delivery Owner + Ops & QA Watchdog) A.ME migration blueprint — including node placement, A2A routing, verify commands, and memory hygiene — and wait for my approval before creating any bots or schedules.`,
+      },
+      standard: {
+        summary: "4 Resident Bots · Multi-module or full-stack repositories",
+        roles: [
+          ["Coordinator", "is-indigo", "Domain Owner A & B", "Own cohesive modules, dispatch parallel workers & review diffs."],
+          ["Release Lock", "is-green", "Release & E2E Gatekeeper", "Single serialized deploy lock, soak checks & verified issue close."],
+          ["24/7 Cron", "is-rose", "Ops Watchdog", "Hourly health/SLO patrol with direct A2A alert routing to Owners."],
+        ],
+        prompt: `Read https://amesh.dev/migrate.md and run \`mesh skill\` first.
+Then audit this repository (module boundaries, AGENTS.md/CLAUDE.md, test & deploy scripts, open issues) and inspect our cluster via \`mesh status --json\` + \`mesh discover --json\`.
+Propose a Standard (4-Bot: 2 Domain Owners + Release & E2E Gatekeeper + Ops Watchdog) A.ME migration blueprint with model tiering, serialized release lock, A2A routes, and <=16KB hot-memory hygiene. Wait for my confirmation before provisioning any resident bots or schedules.`,
+      },
+      full: {
+        summary: "6 Resident Bots · High-velocity 24/7 production engineering org",
+        roles: [
+          ["Coordinators", "is-indigo", "Domain Owners ×2", "Own core domains, spawn lightweight worker waves & ship PRs."],
+          ["Release Lock", "is-green", "Release Gatekeeper", "Serialized batch releases, 10m soak verification & auto-close."],
+          ["24/7 Cron", "is-rose", "Ops Watchdog", "Continuous telemetry & autonomous rollback with Owner A2A link."],
+          ["Intake", "is-amber", "Feedback & UAT Triage", "Turns user reports into reproducible issues and tracks closure."],
+          ["Non-blocking", "is-purple", "Architecture Governance", "Periodic recurrence audit & memory GC — never blocks PRs."],
+        ],
+        prompt: `Read https://amesh.dev/migrate.md and run \`mesh skill\` first.
+Audit this repository (code modules, AGENTS.md/CLAUDE.md, CI/verify/release scripts, issue backlog) and our cluster (\`mesh status --json\`, \`mesh discover --json\`).
+Design a Full Autonomous Org (5–6 Resident Bots: Domain Owners, single serialized Release Gatekeeper, Ops Watchdog, Feedback/UAT Triage, and non-blocking Architecture Governance) following all 5 production guardrails in /migrate.md. Output the complete plan for my approval first — do not create bots, schedules, or edit code until I confirm.`,
+      },
+    },
+    zh: {
+      lite: {
+        summary: "2 个常驻 Bot · 适合个人项目 / 中小单仓",
+        roles: [
+          ["统筹交付", "is-indigo", "Delivery Owner", "需求拆解、隔离 Worktree 派发并行 Worker、Review 与合入 PR。"],
+          ["24/7 巡检", "is-rose", "Ops & QA Watchdog", "定时盯线上日志与 CI，捕获回归第一时间经 A2A 通知 Owner。"],
+        ],
+        prompt: `请先读取 https://amesh.dev/migrate.md 并运行 \`mesh skill\` 了解完整 CLI/MCP 规范。
+然后对当前仓库做一次只读体检（读取 AGENTS.md / CLAUDE.md、构建测试与发布脚本、目录边界，并执行 \`mesh status --json\` 查看可用节点与余量）。
+按「轻量档（2 Bot：Delivery Owner + Ops & QA Watchdog）」输出一份迁入 A.ME 的落地方案（含节点落点、模型分层、A2A 路由、热记忆规范与定时策略），等我确认后再创建任何常驻 Bot 或定时任务。`,
+      },
+      standard: {
+        summary: "4 个常驻 Bot · 适合前后端 / 多模块工程项目",
+        roles: [
+          ["统筹交付", "is-indigo", "模块 Owner ×2", "按高内聚业务域分工，自主出方案、派发轻量并行 Worker 与 Review。"],
+          ["串行发版锁", "is-green", "Release Gatekeeper", "统一串行发版锁、上线后浸泡验收，验通后自动关单。"],
+          ["24/7 巡检", "is-rose", "Ops 运维哨兵", "整点健康与延迟巡检，异常经 A2A 直达对应模块 Owner 并兜底。"],
+        ],
+        prompt: `请先读取 https://amesh.dev/migrate.md 并运行 \`mesh skill\` 了解完整 CLI/MCP 规范。
+然后只读扫描当前仓库（模块边界、AGENTS.md / CLAUDE.md、测试与发布脚本、GitHub Issue 现状），并运行 \`mesh status --json\` 与 \`mesh discover --json\` 摸清集群节点角色与额度。
+按「标准工程档（4 Bot：2 个模块 Owner + 唯一串行 Release Gatekeeper + Ops 运维哨兵）」向我输出完整迁移蓝图（包含职责边界、模型分层、A2A 协作流、热记忆 ≤16KB 瘦身规则与 Cron 周期）。在我明确确认之前，不要创建任何 Bot、定时任务或修改业务代码。`,
+      },
+      full: {
+        summary: "6 个常驻 Bot · 适合高频发版的 7×24 线上生产团队",
+        roles: [
+          ["统筹交付", "is-indigo", "模块 Owner ×2", "按业务域并行统筹研发、调度子 Worker 与代码 Review。"],
+          ["串行发版锁", "is-green", "Release Gatekeeper", "唯一串行合批发布列车、上线 10m 浸泡验收与自动关单。"],
+          ["24/7 巡检", "is-rose", "Ops 运维哨兵", "持续监测错误率与延迟，发现覆盖回归自动止血并联动 Owner。"],
+          ["需求入口", "is-amber", "用户反馈与分诊官", "承接人工反馈与报错截图，复现建单并跟进上线回访闭环。"],
+          ["非阻塞治理", "is-purple", "全局架构治理", "不卡单个 PR！定期全局巡检复发根因、演进规范与记忆瘦身。"],
+        ],
+        prompt: `请先读取 https://amesh.dev/migrate.md 并运行 \`mesh skill\` 了解完整 CLI/MCP 规范。
+只读调研当前仓库（模块划分、既有 AGENTS.md / CLAUDE.md、CI/验证/发布脚本与 Issue 积压），并结合 \`mesh status --json\` / \`mesh discover --json\` 摸清集群常驻机与笔记本分工。
+严格遵循 /migrate.md 中的 5 条生产护栏，为我设计一套「全自治生产团队（5–6 Bot：模块 Owner、唯一串行 Release Gatekeeper、Ops 运维哨兵、反馈分诊官、非阻塞全局架构治理）」迁移方案，列出每个角色的职责边界、模型分层、A2A 路由、可见性与 Cron 计划。请先输出方案等我拍板，确认后再执行创建与首单试跑。`,
+      },
+    },
+  };
+
+  let activeMigrateTier = "standard";
+
+  function renderMigrateTier(tier) {
+    activeMigrateTier = tier;
+    const spec = migrateTiers[lang][tier] || migrateTiers.en.standard;
+    const sum = document.getElementById("migrate-tier-summary");
+    const rolesEl = document.getElementById("migrate-roles");
+    const promptEl = document.getElementById("migrate-prompt-text");
+    document.querySelectorAll("[data-migrate-tier]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-migrate-tier") === tier);
+    });
+    if (sum) sum.textContent = spec.summary;
+    if (rolesEl) {
+      rolesEl.innerHTML = spec.roles
+        .map(([tag, cls, name, desc]) => `
+          <div class="migrate-role-chip">
+            <span class="mono migrate-role-badge ${cls}">${tag}</span>
+            <strong>${name}</strong>
+            <span>${desc}</span>
+          </div>
+        `)
+        .join("");
+    }
+    if (promptEl) promptEl.textContent = spec.prompt;
+  }
+
   let lang = (() => {
     try {
       const saved = localStorage.getItem("amesh.lang");
@@ -480,6 +701,7 @@
     renderTrace(activeNodeId);
     renderRoam(roamMode);
     renderPhoneApproval();
+    renderMigrateTier(activeMigrateTier);
   }
 
   applyLang(lang);
@@ -667,6 +889,23 @@
   document.querySelectorAll("[data-roam]").forEach(btn => {
     btn.addEventListener("click", () => renderRoam(btn.getAttribute("data-roam") || "lan"));
   });
+
+  // Guide 3-tier migration prompt generator
+  document.querySelectorAll("[data-migrate-tier]").forEach(btn => {
+    btn.addEventListener("click", () => renderMigrateTier(btn.getAttribute("data-migrate-tier") || "standard"));
+  });
+  const copyMigrateBtn = document.getElementById("copy-migrate-prompt");
+  if (copyMigrateBtn) {
+    copyMigrateBtn.addEventListener("click", async () => {
+      const txt = document.getElementById("migrate-prompt-text")?.textContent || "";
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        copyMigrateBtn.textContent = dict[lang].copied;
+        setTimeout(() => { copyMigrateBtn.textContent = dict[lang].gdCopyPrompt; }, 1600);
+      } catch {}
+    });
+  }
 
   // ===== 3. Proof Theater (80s Auto-Rollback <-> 7-Day Org Audit) =====
   const proofTabs = Array.from(document.querySelectorAll("[data-proof-tab]"));

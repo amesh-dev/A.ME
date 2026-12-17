@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quickstart &amp; Migration — A.ME | amesh.dev</title>
+  <meta name="description" content="Set up your A.ME multi-machine cluster and let your AI coding agent migrate any existing repository onto an autonomous resident bot team in minutes." />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta property="og:title" content="Quickstart &amp; Existing-Project Migration — A.ME" />
+  <meta property="og:description" content="Copy one prompt to let your AI agent audit your repo, propose an A.ME resident team, and migrate your workflow safely." />
+  <meta property="og:url" content="https://amesh.dev/guide" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
+</head>
+<body data-page="guide">
+  <header class="navigation">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <img src="/assets/logo.png" alt="A.ME" />
+        <span>A.ME</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="/#preview" data-i18n="navControlPlane">Control Plane</a>
+          <a href="/#inside" data-i18n="navInside">Capabilities</a>
+          <a href="/guide" class="active" data-i18n="navGuide">Quickstart</a>
+          <a href="/#companion" data-i18n="navCli">CLI &amp; Deploy</a>
+          <a href="/changelog" data-i18n="navChangelog">Changelog</a>
+        </nav>
+        <a href="https://github.com/wp3xpp/A.ME" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+        </a>
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">中文</button>
+        <a id="nav-download-btn" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill btn-pill-sm">
+          <span data-i18n="navDownload">Download</span>
+          <span class="btn-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Guide Hero -->
+    <section class="section-band guide-hero-band">
+      <div class="frame guide-hero">
+        <span class="eyebrow" data-i18n="gdEyebrow">QUICKSTART &amp; PROJECT MIGRATION</span>
+        <h1 class="editorial guide-title" data-i18n-html="gdTitle">
+          Move your repo onto A.ME.<br /><em class="accent-shimmer">Let your agent do the wiring.</em>
+        </h1>
+        <p class="guide-lead" data-i18n="gdLead">
+          Skip manual bot setup. Hand our machine-readable protocol to Antigravity, Claude Code, or Codex — it audits your repo, proposes your org, and deploys after you approve.
+        </p>
+        <div class="guide-hero-actions">
+          <a href="#migrate" class="btn-pill">
+            <span data-i18n="gdHeroCta">Copy Migration Prompt</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+          </a>
+          <a href="/migrate.md" target="_blank" rel="noopener" class="ghost-badge mono">
+            <span data-i18n="gdRawSpec">View /migrate.md ↗</span>
+          </a>
+          <a href="/llms.txt" target="_blank" rel="noopener" class="ghost-badge mono">
+            <span>/llms.txt ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 01: Compute Base & Machine Roles -->
+    <section id="setup" class="section-band">
+      <div class="frame guide-section reveal">
+        <div class="guide-step-head">
+          <span class="guide-step-num mono">01</span>
+          <div>
+            <span class="eyebrow" data-i18n="gdS1Eyebrow">BASE TOPOLOGY · 3 MIN</span>
+            <h2 class="editorial" data-i18n-html="gdS1Title">Start on one Mac. <em>Assign roles as you grow.</em></h2>
+          </div>
+        </div>
+
+        <div class="guide-two-col">
+          <article class="guide-card">
+            <div class="guide-card-top">
+              <span class="mono guide-pill is-green" data-i18n="gdNodeOpen">OPEN SCHEDULING</span>
+              <span class="mono guide-dim">Mac mini / Linux</span>
+            </div>
+            <h3 data-i18n="gdS1Card1Title">Always-on Compute Host</h3>
+            <p data-i18n="gdS1Card1Body">Set to Open with high concurrency (16–20 slots). Hosts 24/7 resident bots, cron monitors, and parallel Git worktree workers.</p>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-card-top">
+              <span class="mono guide-pill is-indigo" data-i18n="gdNodeCollab">COLLAB ONLY</span>
+              <span class="mono guide-dim">MacBook Pro / Air</span>
+            </div>
+            <h3 data-i18n="gdS1Card2Title">Daily Driver Laptop</h3>
+            <p data-i18n="gdS1Card2Body">Set to Collaborate Only so background waves never heat your laptop. Close the lid to hand off live sessions in 1 click, then pull back anytime.</p>
+          </article>
+        </div>
+
+        <div class="guide-tip-bar mono">
+          <span class="guide-tip-dot" aria-hidden="true"></span>
+          <span data-i18n="gdS1Tip">Single Mac? Just launch A.ME.app — your local node bootstraps automatically, and you can pair an always-on host later without reconfiguring bots.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 02: Agent-First Project Migration Prompt Generator -->
+    <section id="migrate" class="section-band">
+      <div class="frame guide-section reveal">
+        <div class="stage-head">
+          <div class="guide-step-head" style="margin-bottom:0">
+            <span class="guide-step-num mono">02</span>
+            <div>
+              <span class="eyebrow" data-i18n="gdS2Eyebrow">AGENT-FIRST MIGRATION · RECOMMENDED</span>
+              <h2 class="editorial" data-i18n-html="gdS2Title">Paste one prompt. <em>Migrate your repo.</em></h2>
+            </div>
+          </div>
+
+          <div class="tab-pills" role="tablist" aria-label="Team tier presets">
+            <button type="button" class="tab-pill" data-migrate-tier="lite" data-i18n="gdTierLite">Lite · 2 Bots</button>
+            <button type="button" class="tab-pill active" data-migrate-tier="standard" data-i18n="gdTierStd">Standard · 4 Bots</button>
+            <button type="button" class="tab-pill" data-migrate-tier="full" data-i18n="gdTierFull">Full Org · 6 Bots</button>
+          </div>
+        </div>
+
+        <div class="migrate-console">
+          <div class="migrate-console-bar mono">
+            <div class="migrate-console-meta">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="migrate-tier-summary">4 Resident Bots · Multi-module / full-stack repo</span>
+            </div>
+            <span class="migrate-compat" data-i18n="gdCompat">Works in Antigravity · Claude Code · Codex · A.ME</span>
+          </div>
+
+          <!-- Dynamic Visual Role Roster -->
+          <div class="migrate-roles" id="migrate-roles"></div>
+
+          <!-- Ready-to-Copy Prompt Box -->
+          <div class="migrate-prompt-wrap">
+            <div class="migrate-prompt-head mono">
+              <span data-i18n="gdPromptLabel">PROMPT FOR YOUR EXISTING AGENT</span>
+              <button type="button" id="copy-migrate-prompt" class="copy-btn is-accent" data-i18n="gdCopyPrompt">Copy Prompt</button>
+            </div>
+            <pre class="migrate-prompt-pre mono" id="migrate-prompt-text"></pre>
+          </div>
+
+          <!-- 4-Step Plan-First Safety Rail -->
+          <div class="migrate-rail">
+            <div class="migrate-rail-step">
+              <span class="mono is-indigo">01</span>
+              <strong data-i18n="gdRail1Title">Read-only Audit</strong>
+              <p data-i18n="gdRail1Body">Reads AGENTS.md, CI/deploy scripts, and cluster status.</p>
+            </div>
+            <div class="migrate-rail-step">
+              <span class="mono is-rose">02</span>
+              <strong data-i18n="gdRail2Title">Blueprint Approval</strong>
+              <p data-i18n="gdRail2Body">Presents roles, A2A routes &amp; crons — zero blind changes.</p>
+            </div>
+            <div class="migrate-rail-step">
+              <span class="mono is-green">03</span>
+              <strong data-i18n="gdRail3Title">Auto Provision</strong>
+              <p data-i18n="gdRail3Body">Spawns resident coordinators, memory rules &amp; schedules.</p>
+            </div>
+            <div class="migrate-rail-step">
+              <span class="mono is-amber">04</span>
+              <strong data-i18n="gdRail4Title">Pilot Run</strong>
+              <p data-i18n="gdRail4Body">Verifies 1 real issue end-to-end before 24/7 cruise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 03: 5 Battle-Tested Production Rules -->
+    <section id="rules" class="section-band">
+      <div class="frame guide-section reveal">
+        <div class="guide-step-head">
+          <span class="guide-step-num mono">03</span>
+          <div>
+            <span class="eyebrow" data-i18n="gdS3Eyebrow">PRODUCTION GUARDRAILS</span>
+            <h2 class="editorial" data-i18n-html="gdS3Title">Five rules that keep <em>swarms fast and clean.</em></h2>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="mono rule-idx">RULE 01</span>
+            <h3 data-i18n="gdR1Title">Zero Blocking Pre-Merge Gates</h3>
+            <p data-i18n="gdR1Body">Domain Owners design, dispatch workers, and review diffs directly. Architecture audits run asynchronously on a schedule — never blocking every PR.</p>
+          </article>
+          <article class="rule-card">
+            <span class="mono rule-idx is-rose">RULE 02</span>
+            <h3 data-i18n="gdR2Title">Single Serialized Release Lock</h3>
+            <p data-i18n="gdR2Body">Code at 20× concurrency, but funnel all production deploys through one Gatekeeper with soak checks so stale builds never overwrite live releases.</p>
+          </article>
+          <article class="rule-card">
+            <span class="mono rule-idx is-indigo">RULE 03</span>
+            <h3 data-i18n="gdR3Title">Tiered Models for Cost &amp; Speed</h3>
+            <p data-i18n="gdR3Body">Keep flagship reasoning models for Owners and hard debugging; run child workers on fast, balanced tiers so routine tasks never burn premium quota.</p>
+          </article>
+          <article class="rule-card">
+            <span class="mono rule-idx is-amber">RULE 04</span>
+            <h3 data-i18n="gdR4Title">Hot Memory Hygiene (&le; 16 KB)</h3>
+            <p data-i18n="gdR4Body">Keep each resident bot's SOUL.md and active memory concise; rotate closed issues and old incident logs into memory/archive/ automatically.</p>
+          </article>
+          <article class="rule-card rule-card-wide">
+            <span class="mono rule-idx is-green">RULE 05</span>
+            <h3 data-i18n="gdR5Title">A2A First · Evolve with Day-7 Workflow Audit</h3>
+            <p data-i18n="gdR5Body">Workers ask their parent coordinator via mesh_ask before escalating to humans. After one week, run A.ME's read-only Project Workflow Audit to spot bottlenecks and apply 1-click org fixes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 04: Mobile 2.0 & Daily Rhythm -->
+    <section id="daily" class="section-band">
+      <div class="frame guide-section reveal">
+        <div class="guide-step-head">
+          <span class="guide-step-num mono">04</span>
+          <div>
+            <span class="eyebrow" data-i18n="gdS4Eyebrow">POCKET DECK &amp; DAILY RHYTHM</span>
+            <h2 class="editorial" data-i18n-html="gdS4Title">Take it mobile. <em>Run it in four habits.</em></h2>
+          </div>
+        </div>
+
+        <div class="guide-two-col">
+          <article class="guide-card">
+            <span class="mono guide-pill is-green" data-i18n="gdMobPill">MOBILE 2.0 · ZERO VPN</span>
+            <h3 data-i18n="gdMobTitle">30-Second Phone Pairing for Everyone</h3>
+            <ol class="guide-list">
+              <li data-i18n-html="gdMobStep1"><strong>Admin enables Remote Access once</strong> in Cluster Hub (BYO Cloudflare DO relay) and sets Google / GitHub / Apple OAuth.</li>
+              <li data-i18n-html="gdMobStep2"><strong>Any member opens Mobile in Desktop</strong>, signs in to bind their identity, and scans their personal QR code — no admin hand-holding needed.</li>
+              <li data-i18n-html="gdMobStep3"><strong>Toggle bot visibility anytime</strong> between <code>Private</code> and <code>LAN Visible</code>; private sessions stay isolated while shared bots collaborate over A2A.</li>
+            </ol>
+          </article>
+
+          <article class="guide-card">
+            <span class="mono guide-pill is-rose" data-i18n="gdRhythmPill">DAILY WORKFLOW</span>
+            <h3 data-i18n="gdRhythmTitle">Four Habits That Replace Micromanagement</h3>
+            <ol class="guide-list">
+              <li data-i18n-html="gdHabit1"><strong>Invoke from anywhere:</strong> Call <code>$agentmesh</code> right inside Antigravity, Claude Code, or Codex to offload work to your always-on host.</li>
+              <li data-i18n-html="gdHabit2"><strong>1-click Handoff:</strong> Leaving your desk? Transfer active sessions to Mac mini with full context and schedules intact.</li>
+              <li data-i18n-html="gdHabit3"><strong>Approve on the go:</strong> Only genuine human decisions ping your phone over X25519 E2EE — tap approve or reply by voice.</li>
+              <li data-i18n-html="gdHabit4"><strong>Weekly Org Audit:</strong> Run read-only Project Workflow Audit to prune zombie bots, rebalance owners, and tighten release gates.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="section-band">
+      <div class="frame closing reveal">
+        <span class="eyebrow" data-i18n="gdCloseEyebrow">READY TO MIGRATE</span>
+        <h2 class="editorial" data-i18n-html="gdCloseTitle">
+          Hand it to your agent. <em class="accent-shimmer">Ship overnight.</em>
+        </h2>
+        <div class="cta-ring">
+          <a id="final-download-btn" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill">
+            <span data-i18n="heroCta">Download for macOS</span>
+            <span class="btn-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="frame footer-inner">
+      <a href="/" class="brand" style="font-size:15px">
+        <img src="/assets/logo.png" alt="" style="width:22px;height:22px;border-radius:6px" />
+        <span>A.ME</span>
+      </a>
+      <div class="footer-links">
+        <span>© 2026 A.ME · amesh.dev</span>
+        <a href="/guide" data-i18n="navGuide">Quickstart</a>
+        <a href="/migrate.md">migrate.md</a>
+        <a href="/changelog" data-i18n="navChangelog">Changelog</a>
+        <a href="/install.sh">install.sh</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/wp3xpp/A.ME" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://github.com/wp3xpp/A.ME/issues" target="_blank" rel="noopener" data-i18n="footerIssues">Issues ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/app.js?v=11"></script>
+</body>
+</html>
