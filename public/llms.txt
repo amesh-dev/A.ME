@@ -6,6 +6,7 @@
 - [Homepage](https://amesh.dev/): Product overview, live Neural Swarm Graph, Mobile 2.0 E2EE Command Deck, and zero-VPN roaming.
 - [Quickstart & Project Migration Guide](https://amesh.dev/guide): Human-friendly guide to setting up multi-machine nodes, migrating existing repos with your AI agent, and pairing Mobile 2.0.
 - [Agent Migration Protocol (Markdown)](https://amesh.dev/migrate.md): Machine-readable, plan-first protocol for AI coding agents (Antigravity, Claude Code, Codex) to audit an existing repository and migrate it onto an A.ME resident bot team.
+- [Cloudflare Relay Setup Protocol (Markdown)](https://amesh.dev/relay.md): Machine-readable, zero-VPN deployment protocol for AI coding agents to deploy a private locked Cloudflare Durable Objects Relay Worker (Free Plan supported, optional custom domain) and verify Mobile 2.0 E2EE connectivity.
 - [Release Changelog](https://amesh.dev/changelog): Version history and release artifacts.
 - [Linux Headless Installer](https://amesh.dev/install.sh): One-line installer for Linux headless compute nodes.
 - [Latest Release Manifest](https://amesh.dev/updates/latest.json): Current stable version metadata and SHA-256 checksums.

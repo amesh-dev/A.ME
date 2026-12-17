@@ -12,7 +12,7 @@
   <meta property="og:title" content="Quickstart &amp; Existing-Project Migration — A.ME" />
   <meta property="og:description" content="Copy one prompt to let your AI agent audit your repo, propose an A.ME resident team, and migrate your workflow safely." />
   <meta property="og:url" content="https://amesh.dev/guide" />
-  <link rel="stylesheet" href="/styles.css?v=11" />
+  <link rel="stylesheet" href="/styles.css?v=12" />
 </head>
 <body data-page="guide">
   <header class="navigation">
@@ -63,6 +63,9 @@
           </a>
           <a href="/migrate.md" target="_blank" rel="noopener" class="ghost-badge mono">
             <span data-i18n="gdRawSpec">View /migrate.md ↗</span>
+          </a>
+          <a href="/relay.md" target="_blank" rel="noopener" class="ghost-badge mono">
+            <span data-i18n="gdRawRelaySpec">View /relay.md ↗</span>
           </a>
           <a href="/llms.txt" target="_blank" rel="noopener" class="ghost-badge mono">
             <span>/llms.txt ↗</span>
@@ -217,11 +220,71 @@
       </div>
     </section>
 
-    <!-- Step 04: Mobile 2.0 & Daily Rhythm -->
+    <!-- Step 04: BYO Cloudflare Relay via Agent -->
+    <section id="relay" class="section-band">
+      <div class="frame guide-section reveal">
+        <div class="stage-head">
+          <div class="guide-step-head" style="margin-bottom:0">
+            <span class="guide-step-num mono is-green">04</span>
+            <div>
+              <span class="eyebrow" data-i18n="gdRelayEyebrow">BYO CLOUDFLARE RELAY · FREE PLAN</span>
+              <h2 class="editorial" data-i18n-html="gdRelayTitle">Zero-VPN remote relay. <em>Deployed by your agent.</em></h2>
+            </div>
+          </div>
+          <div class="stage-tabs" role="tablist" aria-label="Relay deployment mode">
+            <button type="button" class="stage-tab active" data-relay-mode="workers_dev" data-i18n="gdRelayModeFree">Free *.workers.dev</button>
+            <button type="button" class="stage-tab" data-relay-mode="custom_domain" data-i18n="gdRelayModeDomain">Custom Domain</button>
+          </div>
+        </div>
+
+        <div class="migrate-console is-relay-console">
+          <div class="migrate-console-bar mono">
+            <div class="migrate-console-meta">
+              <span class="live-dot"></span>
+              <span id="relay-mode-summary">Zero domain needed · Cloudflare Workers Free Plan (SQLite DO + Mobile 2.0 PWA included)</span>
+            </div>
+            <span class="migrate-compat" data-i18n="gdRelayCompat">Free SQLite DO · Locked cluster_id · Bundled Mobile 2.0 PWA</span>
+          </div>
+
+          <div class="migrate-prompt-wrap is-relay-wrap">
+            <div class="migrate-prompt-head mono">
+              <span data-i18n="gdRelayPromptLabel">PROMPT FOR YOUR AI AGENT (OR CLICK "COPY FOR AGENT" IN A.ME DESKTOP)</span>
+              <button type="button" class="copy-btn is-green-accent" id="copy-relay-prompt" data-i18n="gdCopyRelayPrompt">Copy Relay Prompt</button>
+            </div>
+            <pre class="migrate-prompt-pre mono" id="relay-prompt-text"></pre>
+          </div>
+
+          <div class="migrate-rail">
+            <div class="migrate-rail-step">
+              <span class="mono is-green">01</span>
+              <strong data-i18n="gdRelayRail1Title">Pre-Flight &amp; Login</strong>
+              <p data-i18n="gdRelayRail1Body">Locates mesh CLI, verifies cluster ID, and pauses if Wrangler needs browser auth.</p>
+            </div>
+            <div class="migrate-rail-step">
+              <span class="mono is-indigo">02</span>
+              <strong data-i18n="gdRelayRail2Title">Locked SQLite DO</strong>
+              <p data-i18n="gdRelayRail2Body">Deploys amesh-relay with ALLOWED_CLUSTER_IDS locked — Cloudflare Free Plan works.</p>
+            </div>
+            <div class="migrate-rail-step">
+              <span class="mono is-amber">03</span>
+              <strong data-i18n="gdRelayRail3Title">Probe &amp; Allowlist</strong>
+              <p data-i18n="gdRelayRail3Body">Verifies /health and /c/&lt;cluster_id&gt;/health before handing you the HTTPS origin.</p>
+            </div>
+            <div class="migrate-rail-step">
+              <span class="mono is-rose">04</span>
+              <strong data-i18n="gdRelayRail4Title">Paste &amp; Go Mobile</strong>
+              <p data-i18n="gdRelayRail4Body">Paste URL into A.ME Cluster Hub → Verify &amp; Enable; Mobile 2.0 PWA goes live immediately.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 05: Mobile 2.0 & Daily Rhythm -->
     <section id="daily" class="section-band">
       <div class="frame guide-section reveal">
         <div class="guide-step-head">
-          <span class="guide-step-num mono">04</span>
+          <span class="guide-step-num mono">05</span>
           <div>
             <span class="eyebrow" data-i18n="gdS4Eyebrow">POCKET DECK &amp; DAILY RHYTHM</span>
             <h2 class="editorial" data-i18n-html="gdS4Title">Take it mobile. <em>Run it in four habits.</em></h2>
@@ -282,6 +345,7 @@
         <span>© 2026 A.ME · amesh.dev</span>
         <a href="/guide" data-i18n="navGuide">Quickstart</a>
         <a href="/migrate.md">migrate.md</a>
+        <a href="/relay.md">relay.md</a>
         <a href="/changelog" data-i18n="navChangelog">Changelog</a>
         <a href="/install.sh">install.sh</a>
       </div>
@@ -292,6 +356,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=11"></script>
+  <script src="/app.js?v=12"></script>
 </body>
 </html>

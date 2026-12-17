@@ -91,7 +91,7 @@ Apply these 5 battle-tested production rules while instantiating the approved or
 
 1. **Pilot Verification**: Offer to pick 1 low-risk open issue (or dry-run check) to verify the end-to-end loop: `Owner dispatch → isolated worktree worker → verify → Gatekeeper / PR`.
 2. **Mobile 2.0 & Remote Access (Optional)**:
-   - Remind admins they can enable **Remote Access** (BYO Cloudflare Durable Objects relay, zero VPN) in `Cluster Hub → Access & Permissions` (`mesh relay deploy --byo-cloudflare`).
+   - Remind admins they can enable **Remote Access** (BYO Cloudflare Durable Objects relay, zero VPN) in `Cluster Hub → Access & Permissions` (`mesh relay deploy --cluster-id <cluster_id>`), or follow `https://amesh.dev/relay.md` to deploy and verify it automatically.
    - Once enabled, admins and regular team members alike can open **Mobile** in Desktop, sign in with Google/GitHub/Apple, and scan their personal QR code to pair A.ME Mobile 2.0 (E2EE).
 3. **Day-7 Workflow & Org Audit**:
    - Recommend running A.ME's built-in read-only **Project Workflow Audit** after 5–7 days of real runs to inspect median close time, rework rate, A2A bottlenecks, and apply 1-click org adjustments.

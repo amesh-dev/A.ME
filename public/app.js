@@ -124,6 +124,7 @@
       gdLead: "Skip manual bot setup. Hand our machine-readable protocol to Antigravity, Claude Code, or Codex — it audits your repo, proposes your org, and deploys after you approve.",
       gdHeroCta: "Copy Migration Prompt",
       gdRawSpec: "View /migrate.md ↗",
+      gdRawRelaySpec: "View /relay.md ↗",
       gdS1Eyebrow: "BASE TOPOLOGY · 3 MIN",
       gdS1Title: "Start on one Mac. <em>Assign roles as you grow.</em>",
       gdNodeOpen: "OPEN SCHEDULING",
@@ -161,6 +162,21 @@
       gdR4Body: "Keep each resident bot's SOUL.md and active memory concise; rotate closed issues and old incident logs into memory/archive/ automatically.",
       gdR5Title: "A2A First · Evolve with Day-7 Workflow Audit",
       gdR5Body: "Workers ask their parent coordinator via mesh_ask before escalating to humans. After one week, run A.ME's read-only Project Workflow Audit to spot bottlenecks and apply 1-click org fixes.",
+      gdRelayEyebrow: "BYO CLOUDFLARE RELAY · FREE PLAN",
+      gdRelayTitle: "Zero-VPN remote relay. <em>Deployed by your agent.</em>",
+      gdRelayModeFree: "Free *.workers.dev",
+      gdRelayModeDomain: "Custom Domain",
+      gdRelayCompat: "Free SQLite DO · Locked cluster_id · Bundled Mobile 2.0 PWA",
+      gdRelayPromptLabel: "PROMPT FOR YOUR AI AGENT (OR CLICK \"COPY FOR AGENT\" IN A.ME DESKTOP)",
+      gdCopyRelayPrompt: "Copy Relay Prompt",
+      gdRelayRail1Title: "Pre-Flight & Login",
+      gdRelayRail1Body: "Locates mesh CLI, verifies cluster ID, and pauses if Wrangler needs browser auth.",
+      gdRelayRail2Title: "Locked SQLite DO",
+      gdRelayRail2Body: "Deploys amesh-relay with ALLOWED_CLUSTER_IDS locked — Cloudflare Free Plan works.",
+      gdRelayRail3Title: "Probe & Allowlist",
+      gdRelayRail3Body: "Verifies /health and /c/<cluster_id>/health before handing you the HTTPS origin.",
+      gdRelayRail4Title: "Paste & Go Mobile",
+      gdRelayRail4Body: "Paste URL into A.ME Cluster Hub → Verify & Enable; Mobile 2.0 PWA goes live immediately.",
       gdS4Eyebrow: "POCKET DECK & DAILY RHYTHM",
       gdS4Title: "Take it mobile. <em>Run it in four habits.</em>",
       gdMobPill: "MOBILE 2.0 · ZERO VPN",
@@ -298,6 +314,7 @@
       gdLead: "不用手写一堆 Bot Prompt。把下方迁移指令复制给 Antigravity、Claude Code 或 Codex——它会自动体检仓库、输出组织方案等你拍板，确认后一键落地常驻团队。",
       gdHeroCta: "复制 Agent 迁移指令",
       gdRawSpec: "查看纯文本 /migrate.md ↗",
+      gdRawRelaySpec: "查看中继协议 /relay.md ↗",
       gdS1Eyebrow: "算力底座 · 3 分钟定型",
       gdS1Title: "从一台 Mac 起步，<em>双机各司其职。</em>",
       gdNodeOpen: "公用调度",
@@ -335,6 +352,21 @@
       gdR4Body: "常驻 Bot 的 SOUL.md 与热态记忆严控上限，已关单与历史流水每次定期归档进 memory/archive/，防止上下文膨胀降智。",
       gdR5Title: "先 A2A 协同 · 第 7 天跑工作流诊断进化",
       gdR5Body: "子 Worker 遇边界疑问优先用 mesh_ask 问父级 Owner，不要动辄弹人工阻塞；跑满一周点开 A.ME 内置只读「工作流诊断」，按真实数据一键增删改角色。",
+      gdRelayEyebrow: "私有 CLOUDFLARE 中继 · 免费套餐即用",
+      gdRelayTitle: "零 VPN 加密中继，<em>让 Agent 两分钟搭好。</em>",
+      gdRelayModeFree: "免费 *.workers.dev",
+      gdRelayModeDomain: "绑定自有域名",
+      gdRelayCompat: "免费 SQLite DO · 锁定 cluster_id · 内置手机端 2.0 PWA",
+      gdRelayPromptLabel: "复制发给 AI Agent（或在桌面端「异地远程连接」一键带入 cluster_id）",
+      gdCopyRelayPrompt: "复制中继部署指令",
+      gdRelayRail1Title: "前置体检与授权",
+      gdRelayRail1Body: "检测 mesh CLI、校验 cluster_id；Wrangler 未登录时暂停等你授权。",
+      gdRelayRail2Title: "部署锁定版 DO",
+      gdRelayRail2Body: "保留免费 SQLite Durable Object 并锁定 ALLOWED_CLUSTER_IDS。",
+      gdRelayRail3Title: "双端点探针验收",
+      gdRelayRail3Body: "验通 /health 与 /c/<cluster_id>/health，杜绝白名单拦截。",
+      gdRelayRail4Title: "填入即连手机端",
+      gdRelayRail4Body: "粘回桌面端「集群工作台」验证开启，手机端 2.0 PWA 同步生效。",
       gdS4Eyebrow: "掌上接管与日常节奏",
       gdS4Title: "30 秒连手机，<em>养成四个高效习惯。</em>",
       gdMobPill: "手机端 2.0 · 零 VPN",
@@ -482,7 +514,7 @@
   };
 
   const cliSamples = {
-    relay: `$ mesh relay deploy --byo-cloudflare\n✓ Exported locked Cloudflare DO Worker\n✓ X25519 + Ed25519 E2EE tunnel online\n✓ Scan QR in A.ME Desktop to pair mobile`,
+    relay: `$ mesh relay deploy --cluster-id c-8f2a...c91d\n✓ Exported locked Cloudflare SQLite DO Worker\n✓ X25519 + Ed25519 E2EE tunnel & Mobile 2.0 PWA live\n✓ Paste HTTPS URL in A.ME Desktop to pair mobile`,
     transfer: `$ mesh transfer api-owner --node "Mac mini"\n✓ Context, memory & cron synced\n✓ Running 24/7 on Mac mini (0 interruption)\n✓ Native A2A live · MacBook ⇄ Mac mini`,
     discover: `$ mesh discover\n● Mac mini   online   4/20 slots   Gemini 96%  Codex 85%\n● MacBook    online   1/10 slots   Claude 100%\n● gpu-box    online   0/8  slots   E2EE Relay`,
     linux: `$ curl -fsSL https://amesh.dev/install.sh | sh\n$ mesh join --token join_8f2a...c91d --name "gpu-box"\n✓ Headless node online · 0 ports exposed`,
@@ -564,6 +596,51 @@ Design a Full Autonomous Org (5–6 Resident Bots: Domain Owners, single seriali
   };
 
   let activeMigrateTier = "standard";
+
+  const relayModes = {
+    en: {
+      workers_dev: {
+        summary: "Zero domain needed · Cloudflare Workers Free Plan (SQLite DO + Mobile 2.0 PWA included)",
+        prompt: `Read https://amesh.dev/relay.md first and follow every safety rule strictly.
+Check \`mesh relay deploy --help\` and \`npx --yes wrangler@4 whoami\` first (pause for my Cloudflare login if unauthenticated, and ask for my cluster ID if I haven't pasted it).
+Deploy a private Cloudflare Durable Objects Relay Worker locked to my cluster ID on the free \`*.workers.dev\` route, verify \`/health\` and \`/c/<CLUSTER_ID>/health\` (HTTP 200 or 503), and return the verified HTTPS URL so I can enable Remote Access in A.ME Desktop.`,
+      },
+      custom_domain: {
+        summary: "Custom DNS (e.g. relay.yourdomain.com) · Stabler cross-region routing & clean Mobile 2.0 PWA URL",
+        prompt: `Read https://amesh.dev/relay.md first and follow every safety rule strictly.
+Run Phase 1 pre-flight checks (\`mesh relay deploy --help\` and \`npx --yes wrangler@4 whoami\`), then confirm my cluster ID and custom domain (must already be on Cloudflare DNS, e.g. relay.yourdomain.com).
+Export with \`--export-only\`, preserve \`new_sqlite_classes: ["ClusterRelayDO"]\` and locked \`ALLOWED_CLUSTER_IDS\`, add \`routes: [{ "pattern": "<DOMAIN>", "custom_domain": true }]\` to \`wrangler.jsonc\`, deploy via \`npx --yes wrangler@4 deploy\`, verify \`/health\` and \`/c/<CLUSTER_ID>/health\`, and return the verified HTTPS URL.`,
+      },
+    },
+    zh: {
+      workers_dev: {
+        summary: "无需域名 · Cloudflare Workers 免费套餐即用（内置 SQLite DO 与手机端 2.0 PWA）",
+        prompt: `请先读取 https://amesh.dev/relay.md 并严格遵循其中的安全红线。
+先只读检查 \`mesh relay deploy --help\` 与 \`npx --yes wrangler@4 whoami\`（若未登录 Cloudflare 请先暂停等我完成授权；若我尚未提供 cluster_id 也请先向我确认）。
+使用免费 \`*.workers.dev\` 路线部署锁定本集群的 Cloudflare Durable Objects 中继 Worker，验收 \`/health\` 与 \`/c/<CLUSTER_ID>/health\`（返回 200 或 503 即放行），最后把验证通过的 HTTPS 地址给我，方便我在 A.ME 桌面端开启异地远程连接。`,
+      },
+      custom_domain: {
+        summary: "绑定自有域名（如 relay.yourdomain.com）· 国内跨区更稳 + 专属手机端 2.0 网址",
+        prompt: `请先读取 https://amesh.dev/relay.md 并严格遵循其中的安全红线。
+先做 Phase 1 只读体检（检查 \`mesh relay deploy --help\` 与 \`npx --yes wrangler@4 whoami\`），并向我确认集群 \`cluster_id\` 及托管在 Cloudflare DNS 下的自定义子域名（如 relay.yourdomain.com）。
+用 \`--export-only\` 导出后，保留 \`new_sqlite_classes: ["ClusterRelayDO"]\` 与锁定的 \`ALLOWED_CLUSTER_IDS\`，在 \`wrangler.jsonc\` 加入 \`routes: [{ "pattern": "<DOMAIN>", "custom_domain": true }]\` 再执行 \`npx --yes wrangler@4 deploy\`，验收 \`/health\` 与 \`/c/<CLUSTER_ID>/health\` 后把可直接填入 A.ME 的自定义 HTTPS 地址交给我。`,
+      },
+    },
+  };
+
+  let activeRelayMode = "workers_dev";
+
+  function renderRelayMode(mode) {
+    activeRelayMode = mode;
+    const spec = relayModes[lang][mode] || relayModes.en.workers_dev;
+    const sum = document.getElementById("relay-mode-summary");
+    const promptEl = document.getElementById("relay-prompt-text");
+    document.querySelectorAll("[data-relay-mode]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-relay-mode") === mode);
+    });
+    if (sum) sum.textContent = spec.summary;
+    if (promptEl) promptEl.textContent = spec.prompt;
+  }
 
   function renderMigrateTier(tier) {
     activeMigrateTier = tier;
@@ -702,6 +779,7 @@ Design a Full Autonomous Org (5–6 Resident Bots: Domain Owners, single seriali
     renderRoam(roamMode);
     renderPhoneApproval();
     renderMigrateTier(activeMigrateTier);
+    renderRelayMode(activeRelayMode);
   }
 
   applyLang(lang);
@@ -903,6 +981,23 @@ Design a Full Autonomous Org (5–6 Resident Bots: Domain Owners, single seriali
         await navigator.clipboard.writeText(txt);
         copyMigrateBtn.textContent = dict[lang].copied;
         setTimeout(() => { copyMigrateBtn.textContent = dict[lang].gdCopyPrompt; }, 1600);
+      } catch {}
+    });
+  }
+
+  // Guide Cloudflare Relay prompt generator
+  document.querySelectorAll("[data-relay-mode]").forEach(btn => {
+    btn.addEventListener("click", () => renderRelayMode(btn.getAttribute("data-relay-mode") || "workers_dev"));
+  });
+  const copyRelayBtn = document.getElementById("copy-relay-prompt");
+  if (copyRelayBtn) {
+    copyRelayBtn.addEventListener("click", async () => {
+      const txt = document.getElementById("relay-prompt-text")?.textContent || "";
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        copyRelayBtn.textContent = dict[lang].copied;
+        setTimeout(() => { copyRelayBtn.textContent = dict[lang].gdCopyRelayPrompt; }, 1600);
       } catch {}
     });
   }
