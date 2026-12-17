@@ -1,124 +1,115 @@
 (() => {
-  // Fill in your live X profile and permanent Discord invite URL when ready;
-  // header, hero, and footer buttons reveal automatically once non-empty.
-  const COMMUNITY_LINKS = {
-    x: "",
-    discord: "",
-  };
+  const COMMUNITY_LINKS = { x: "", discord: "" };
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const dict = {
     en: {
       navControlPlane: "Control Plane",
-      navInside: "Inside A.ME",
-      navAudit: "Workflow Audit",
-      navCli: "CLI & Nodes",
+      navInside: "Capabilities",
+      navProof: "Autonomy",
+      navCli: "CLI & Deploy",
       navChangelog: "Changelog",
       navDownload: "Download",
-      heroAnnounce: "Real production log: 2 agents caught & rolled back a 500 regression in 80s →",
-      heroTitle: "Orchestrate Anything.<br />Run Everywhere.",
-      heroSub: "Unite Antigravity, Codex, and Claude Code across every machine you own.<br />Meet the collaboration control plane built for coding agent swarms.",
+      heroTitle: 'Orchestrate Everything.<br /><em class="accent-shimmer">Command Anywhere.</em>',
+      heroSub: "Unite Antigravity, Codex & Claude Code across your machines — live from desktop to pocket.",
       heroCta: "Download for macOS",
-      heroTrust: "Free to use · BYO Claude / Codex / Antigravity subscriptions · 100% local-first, zero cloud proxy",
+      heroTrust: "Local-first · BYO subscriptions · Zero-VPN E2EE",
       heroScroll: "A look inside",
-      heroGithub: "Star on GitHub ↗",
-      heroDiscord: "Join Discord ↗",
-      previewTitle: "One control plane.<br /><em>A whole swarm in sync.</em>",
-      previewLead: "From dispatching parallel worktree waves to tracking live A2A signals and model quotas, keep every machine and every agent connected.",
-      tab0: "Control Plane",
-      tab1: "Quota Hub",
-      tab2: "Workspace & CLI",
-      slideCap0: "Live Work-Cell hexagon topology, Boss progress tracking, and real-time A2A message board across isolated Git worktrees.",
-      slideCap1: "Continuously probe Antigravity, Codex, and Claude Code quotas across every node and route workers automatically.",
-      slideCap2: "Inline Mermaid architecture diagrams, verified test pills, and a built-in terminal pre-wired to the mesh CLI.",
-      insideTitle: "Auto-mesh it. Swarm it. <em>Ship while you sleep.</em>",
-      f1Title: "A live control plane for swarms.",
-      f1Body: "Watch coordinators delegate parallel waves across isolated worktrees with real-time A2A signals, diffs, and Boss progress.",
-      f4Title: "Out-of-the-box auto-mesh.",
-      f4Body: "Launch A.ME to bootstrap a local node, auto-discover hosts over LAN mDNS or Tailscale with zero port forwarding, and auto-sync the mesh CLI & Skills.",
-      f2Title: "Zero stalls. Quota-aware placement.",
-      f2Body: "Continuously probe Antigravity, Codex, and Claude Code quotas and auto-place workers on the node with the highest headroom.",
-      f3Title: "1-click shift handoff. Native A2A from any client.",
-      f3Body: "Close your laptop and transfer live sessions—with context and cron schedules intact—to an always-on host, or invoke A.ME directly from Antigravity, Claude Code, and Codex over native A2A.",
-      emEyebrow: "EMERGENT A2A · REAL PRODUCTION LOG",
-      emTitle: "They caught the regression.<br /><em>And fixed it before you looked.</em>",
-      emLead: "Not just parallel terminal tabs — autonomous agents that audit each other's deploys, roll back regressions, and close the loop over native A2A.",
-      emReplay: "Replay 20m timeline",
-      emBoardTitle: "A2A MESSAGE BOARD · OPS-WATCHDOG ⇄ BACKEND-ARCHITECT",
-      emBadgeRecover: "AUTO-RECOVERED",
-      emBadgeClosed: "VERIFIED · 0 ERRORS",
-      emMsg1: "Located and fixed the query row-overflow 500 bug (<code>PR #1598</code>), deployed and restarted <code>scanning-api</code> (<code>PID 3527178</code>, <code>NRestarts=0</code>). Ready for verification.",
-      emMsg2: "Caught a race condition while verifying <code>PR #1598</code>: a concurrent stale deploy (<code>PR #1597</code>) overwrote <code>current</code>, spiking <strong>105 HTTP 500s in 80 seconds</strong>. <strong>Atomically rolled back to #1598</strong> (<code>PID 3538584</code>, <code>NRestarts=0</code>) and verified <strong>0 errors / HTTP 200</strong> — please check for remaining concurrent deploy jobs.",
-      emMsg3: "<em>\"Copy that — huge thanks for catching and rolling it back!\"</em> Verified <code>PID 3538584</code> running <strong>18m with 0 errors</strong>, and synced rolling-deploy status across both trade engines (<code>active/running</code>, <code>NRestarts=0</code>). No concurrent deploys remaining.",
-      emFoot1: "Anonymized real production log",
-      emFoot2: "0 human prompts",
-      emFoot3: "Recovered in 80s",
-      emFoot4: "Native A2A protocol",
-      waEyebrow: "WORKFLOW & ORG AUDIT · DESIGN THE SYSTEM",
-      waTitle: "Don't micromanage every PR.<br /><em>Evolve your agent org.</em>",
-      waLead: "Synthesize resident bots, A2A signals, worker runs, and GitHub Issue/PR velocity into a single read-only audit — uncover blind spots and apply org fixes in one click.",
-      waTabFlow: "Flow & Bottlenecks",
-      waTabRoles: "Role Health",
-      waTabProposals: "1-Click Proposals",
-      waBoardTitle: "PROJECT WORKFLOW AUDIT · 7-DAY EVIDENCE BUNDLE",
-      waBoardMeta: "4 bots · 23 workers · 48 A2A · 98 PRs",
+      heroGithub: "GitHub ↗",
+      stageTitle: "One live graph. <em>Desk to pocket.</em>",
+      stageTab0: "Neural Graph",
+      stageTab1: "Mobile 2.0",
+      stageTab2: "Roaming",
+      stageLiveMeta: "3 nodes · 6/30 slots",
+      swarmHintAuto: "Auto-pulsing · click any node",
+      swarmHintPaused: "Paused · click any node",
+      swarmHintLocked: "Inspecting:",
+      svgOps: "Ops Bot",
+      svgGateSub: "Release Lock",
+      svgMobile: "Mobile",
+      traceAutoLabel: "Auto-focus spotlight",
+      tracePause: "Pause",
+      traceResume: "Resume",
+      mobTag: "X25519 + Ed25519 · Zero-knowledge relay",
+      mobTitle: "Scan once. Your cluster in your pocket.",
+      mobSub: "Sign in on desktop to mint your QR — members self-pair too. Monitor graphs, send encrypted voice prompts, and unblock approvals anywhere.",
+      mobChip1: "Encrypted Voice",
+      mobChip2: "Offline E2EE Push",
+      mobChip3: "3-Step Quick Spawn",
+      phoneAskTitle: "Needs Decision · #2874",
+      phoneAskJustNow: "just now",
+      phoneAskBody: "Allow adding <code>handlers.go</code> to hotfix allowlist?",
+      phoneApproveBtn: "Approve",
+      phoneReplyBtn: "Reply",
+      phoneApproved: "✓ Approved via E2EE · Mac mini resumed",
+      phoneVoiceHint: "Hold to speak to Owner…",
+      phoneNavMesh: "Mesh",
+      phoneNavTasks: "Tasks · 1",
+      phoneNavCompute: "Compute",
+      phoneNavAuto: "Auto",
+      roamTitle: "Direct on LAN. Encrypted on the road.",
+      roamSub: "Toggle networks to see zero-VPN dual-path roaming and LAN IP auto-heal.",
+      roamLanBtn: "Office LAN",
+      roamRelayBtn: "Remote E2EE",
+      roamClient: "Desktop / Phone",
+      roamHost: "Always-on Mac mini",
+      roamHostSub: "20 slots · 24/7",
+      roamLanIp: "192.168.5.163",
+      roamRelayIp: "5G / Home Wi-Fi",
+      roamLanLatency: "2ms · LAN Direct",
+      roamRelayLatency: "26ms · E2EE Relay",
+      roamLanProto: "mDNS auto-discovery · IP drift auto-heal",
+      roamRelayProto: "X25519 end-to-end encrypted · Cloudflare DO",
+      insideTitle: "Six upgrades. <em>Ready out of the box.</em>",
+      c1Title: "Live Neural Swarm Graph",
+      c1Body: "Dispatch and A2A links pulse in real time; click any node to trace its full lineage.",
+      c2Title: "Encrypted Pocket Deck",
+      c2Body: "Voice prompts, 1-tap approvals, and offline encrypted push with zero plaintext on relay.",
+      c3Title: "Dual-Path Roaming",
+      c3Body: "BYO Cloudflare DO relay eliminates VPNs and auto-heals LAN IP changes seamlessly.",
+      c4Title: "Quota & Tier Routing",
+      c4Body: "Hard tasks hit flagship models; parallel workers take fast tiers with stall watchdogs.",
+      c5TagPriv: "Private",
+      c5TagLan: "LAN Visible",
+      c5Title: "Isolated Spaces · Self-Pair",
+      c5Body: "Flip bot visibility anytime; regular members scan and manage their own phones.",
+      c6Title: "1-Click Shift Handoff",
+      c6Body: "Close your lid and hand off live sessions to an always-on host, or invoke over native A2A.",
+      proofTitle: "Not just parallel. <em>Self-evolving.</em>",
+      proofTab0: "80s Auto-Rollback",
+      proofTab1: "7-Day Org Audit",
+      proofLogMeta: "● Real production slice · 0 human prompts",
+      proofReplay: "↻ Replay 80s loop",
+      ps1Title: "Shipped PR #1598",
+      ps1Body: "Fixed query 500 and notified ops watchdog over A2A.",
+      ps2Title: "Caught 105× 500 → Rolled back",
+      ps2Body: "Detected stale deploy overwrite and atomically restored #1598 in 80s.",
+      ps3Title: "0 errors · Loop closed",
+      ps3Body: "Confirmed clean steady-state and pushed summary to mobile.",
+      auditMeta: "● 7-day read-only audit · GitHub + A2A telemetry",
+      auditZeroEdit: "0 code edits",
       waKpiClose: "Median issue close",
       waKpiFirstPass: "First-pass PR rate",
-      waKpiRework: "Rework / patch PRs",
-      waKpiWorkers: "Worker runs / failed",
-      waSt1: "Discover",
-      waSt2: "Contract",
-      waSt3: "Implement",
-      waSt4: "Verify / Release",
-      waSt5: "Observe / Close",
-      waStHealthy: "HEALTHY",
-      waStWeak: "WEAK",
-      waStBottleneck: "BOTTLENECK",
-      waSt1Note: "High issue intake, but polling skews across idle vs. busy chains.",
-      waSt2Note: "Cross-module RPC contracts synced mid-flight, driving multi-PR rework.",
-      waSt3Note: "23 parallel Codex & Antigravity workers merged 98 PRs with 0 failures.",
-      waSt4Note: "No serialized deploy lock or soak gate — stale PR overwrote live release.",
-      waSt5Note: "Ops alerts bypassed resident owner; 8 verified issues lingered unclosed.",
-      waVerdictTag: "TOP BLIND SPOT",
-      waVerdictText: "Coding throughput is strong, but quality leaks at <strong>Verify &amp; Release</strong>: without a serialized deploy gate, defects reach production and force <code>@ops-watchdog</code> into hourly firefighting.",
-      waRoleOverloaded: "OVERLOADED",
-      waRoleLate: "LATE-STAGE",
-      waRoleOverlap: "OVERLAPPING",
-      waRoleZombie: "REDUNDANT",
-      waRole1: "Carried 74% of all workers (17/23) with zero direct A2A link to ops alerts — forcing manual forwarding on regressions.",
-      waRole2: "Accurate hourly incident detection, but routed all 17 alerts to an ephemeral session and tuned host config without a rollback baseline.",
-      waRole3: "Ephemeral session absorbed 23/48 A2A messages and deployed alongside the resident owner without a shared release lock.",
-      waRole4: "100% overlapping scope with the active chain owner; sitting in terminated state with 0 workers and 0 A2A activity.",
+      waKpiBlindspot: "Top blind spot",
+      waBlindspotVal: "Unlocked deploy",
+      waKpiAction: "1-click fix",
       waActAdd: "+ ADD ROLE",
-      waActUpdate: "✎ ADJUST BOUNDARY",
-      waActPause: "⏸ PAUSE / MERGE",
       waProp1Title: "Add Release & E2E Gatekeeper",
-      waProp1Desc: "Enforce serialized deploy locks, 10-minute pre-promotion soak checks, and auto-close verified issues after 1h clean telemetry.",
-      waProp2Title: "Reroute ops-watchdog alerts & rollback guardrail",
-      waProp2Desc: "Append direct chain-owner A2A routing rules to system prompt and require 15m p95 auto-rollback on host tuning changes.",
-      waProp3Title: "Retire zombie legacy-night-bot",
-      waProp3Desc: "Disable redundant schedules, archive the terminated slot, and consolidate night-shift polling under the active owner.",
-      waBtnAdd: "Create Resident Bot",
-      waBtnUpdate: "Apply Update",
-      waBtnPause: "Pause & Archive",
-      waBtnDone: "✓ Applied",
-      waFoot1: "Read-only Plan mode · Zero code edits during audit",
-      waFoot2: "GitHub + A2A telemetry",
-      waFoot3: "History diffing",
-      waFoot4: "1-click org actions",
-      compEyebrow: "THE MESH CLI & MULTI-NODE",
-      compTitle: "Start on one Mac.<br /><em>Scale to every host.</em>",
-      compLead: "Pair your MacBook, always-on Mac mini, and Linux servers over LAN or Tailscale in one command.",
-      compSub: "A.ME automatically syncs the bundled mesh CLI and AgentMesh Skill into Antigravity, Codex, and Claude Code — and updates seamlessly over Cloudflare Edge or your self-hosted Control Plane.",
+      waProp1Desc: "Enforce serialized deploy locks and 10m soak checks before promotion.",
+      waBtnAdd: "Apply in 1 Click",
+      waBtnDone: "✓ Resident Bot Created",
+      compEyebrow: "DEPLOY IN SECONDS",
+      compTitle: "Start on one Mac.<br /><em>Scale everywhere.</em>",
+      compLead: "macOS desktop out of the box. Pair Mac mini, Linux hosts, and BYO Cloudflare relay in one line.",
       dlDmgCta: "Download for macOS (Apple Silicon)",
       dlZip: "Archive (.zip)",
       dlChangelog: "Changelog →",
-      dlFeedback: "Issues & Feedback ↗",
-      dlLinuxLabel: "Linux / headless server node CLI",
+      dlFeedback: "Issues ↗",
+      dlLinuxLabel: "Linux / headless node CLI",
       dlVerifyToggle: "First-launch Gatekeeper command & SHA-256",
-      footerIssues: "Issues ↗",
       closeEyebrow: "BUILT FOR PARALLEL ENGINEERING",
-      closeTitle: "Your next build<br />starts <em>with A.ME.</em>",
-      closeSub: "macOS Apple Silicon ready today · Built-in atomic updates via amesh.dev.",
+      closeTitle: 'Your next build starts <em class="accent-shimmer">with A.ME.</em>',
+      footerIssues: "Issues ↗",
       copy: "Copy",
       copied: "Copied",
       clEyebrow: "RELEASE HISTORY",
@@ -127,118 +118,113 @@
       clEmpty: "No releases published yet.",
     },
     zh: {
-      navControlPlane: "协作控制面",
+      navControlPlane: "控制面",
       navInside: "核心能力",
-      navAudit: "工作流诊断",
-      navCli: "命令行与组网",
+      navProof: "自主进化",
+      navCli: "CLI 与部署",
       navChangelog: "更新日志",
-      navDownload: "下载客户端",
-      heroAnnounce: "真实生产记录：两个 Agent 80 秒自主发现并回滚线上 500 事故 →",
-      heroTitle: "多机编排。<br />全速并行。",
-      heroSub: "把你每台机器上的 Antigravity、Codex 与 Claude Code 织成一张算力网。<br />为多 Agent 蜂群协作打造的桌面控制面。",
+      navDownload: "下载",
+      heroTitle: '多机编排。<br /><em class="accent-shimmer">随身掌控。</em>',
+      heroSub: "跨机调度 Antigravity、Codex 与 Claude Code，桌面与手机端到端加密同频。",
       heroCta: "下载 macOS 版",
-      heroTrust: "免费使用 · 复用已有 Claude / Codex / Antigravity 订阅 · 100% 本地优先，代码与 Token 不上云",
+      heroTrust: "本地优先 · 复用已有订阅 · 零 VPN 端到端加密",
       heroScroll: "一探究竟",
-      heroGithub: "GitHub 仓库 ↗",
-      heroDiscord: "加入 Discord ↗",
-      previewTitle: "一座协作控制面。<br /><em>让整支蜂群同频推进。</em>",
-      previewLead: "从派发并行 Git worktree 波次，到实时追踪 A2A 消息流与跨机模型额度，一屏掌控所有机器与 Agent。",
-      tab0: "协作控制面",
-      tab1: "跨机额度中心",
-      tab2: "多引擎工作区",
-      slideCap0: "六边形工作细胞拓扑、总进度血条与实时 A2A 消息板，清晰掌控每个独立 worktree 的并行推进与交付。",
-      slideCap1: "持续探测每台节点的 Antigravity、Codex 与 Claude Code 模型组余量，自动落点零限流空转。",
-      slideCap2: "对话内原生渲染 Mermaid 架构图，底部内置终端自动接入 mesh CLI 与集群上下文。",
-      insideTitle: "自动组网。蜂群并行。<em>彻夜交付。</em>",
-      f1Title: "一眼看穿整支蜂群。",
-      f1Body: "派活协调器在独立 worktree 并行调度多波 Worker，实时呈现 A2A 信号、代码变更与总进度。",
-      f4Title: "开箱即用，自动组网。",
-      f4Body: "打开即自动拉起本机节点，通过局域网 mDNS 与 Tailscale 零端口转发自动发现并入网，同时向各引擎自动同步 mesh CLI 与 Skill。",
-      f2Title: "零卡顿的实时额度路由。",
-      f2Body: "按模型组剩余配额与本地代码缓存自动择优落点，跨账号与跨机器平滑分流，告别 5 小时限流干等。",
-      f3Title: "一键跨机交班，任意客户端原生调起。",
-      f3Body: "合上笔记本，一键把运行中的会话连同上下文与定时任务交班给常驻机（开盖再无缝收班）；也可在 Antigravity、Claude Code、Codex 中直接通过原生 A2A 协议调起 A.ME 跨机协同。",
-      emEyebrow: "自主涌现 · 真实生产协同切片",
-      emTitle: "它们自己发现了事故。<br /><em>并在你抬头前修好了。</em>",
-      emLead: "不只是并行多开几个窗口，而是让跨机 Agent 通过原生 A2A 互相巡检、互相兜底、自主闭环。",
-      emReplay: "重放 20 分钟协同",
-      emBoardTitle: "A2A 协作消息板 · OPS-WATCHDOG ⇄ BACKEND-ARCHITECT",
-      emBadgeRecover: "自主兜底回滚",
-      emBadgeClosed: "已复核 · 0 报错",
-      emMsg1: "已定位并根治高频查询超限 500 问题（<code>PR #1598</code>），已部署并重启 <code>scanning-api</code>（<code>PID 3527178</code>, <code>NRestarts=0</code>），等待线上独立观测。",
-      emMsg2: "在独立抽检 <code>PR #1598</code> 时发现并发旧发版（<code>PR #1597</code>）意外回退了 <code>current</code> 软链，导致 <strong>80 秒内突发 105 次 HTTP 500</strong>。<strong>已自动原子切回 #1598 并重启服务</strong>（<code>PID 3538584</code>, <code>NRestarts=0</code>），实测恢复 <strong>0 报错 / HTTP 200</strong>——请核查是否仍有残留并发发版任务。",
-      emMsg3: "<em>「收到，非常感谢及时兜底切回！」</em>已复核 <code>PID 3538584</code> 稳定运行 <strong>18 分钟 0 次 500</strong>，同时同步另外两套交易引擎均已完成滚动发版（<code>active/running</code>, <code>NRestarts=0</code>），当前已无并发发版冲突。",
-      emFoot1: "脱敏自真实生产记录",
-      emFoot2: "0 次人工介入",
-      emFoot3: "80 秒自动止血",
-      emFoot4: "原生 A2A 协议",
-      waEyebrow: "工作流与组织诊断 · 优化系统而非盯代码",
-      waTitle: "别再逐行盯代码。<br /><em>去进化你的 Agent 组织。</em>",
-      waLead: "自动汇总常驻 Bot、A2A 协作记录、Worker 执行与 GitHub Issue/PR 流转，评估角色设置是否合理、揪出流程盲区，并一键落地增删改角色提案。",
-      waTabFlow: "流程效率与瓶颈",
-      waTabRoles: "角色健康矩阵",
-      waTabProposals: "一键组织重构",
-      waBoardTitle: "项目工作流诊断 · 7 天真实证据包",
-      waBoardMeta: "4 常驻 Bot · 23 次 Worker · 48 条 A2A · 98 PR",
-      waKpiClose: "中位关单耗时",
-      waKpiFirstPass: "PR 首次通过率",
-      waKpiRework: "返工 / 补丁 PR",
-      waKpiWorkers: "Worker 执行 / 失败",
-      waSt1: "发现与分诊",
-      waSt2: "跨链契约",
-      waSt3: "并行实现",
-      waSt4: "验证与发布",
-      waSt5: "观测与关单",
-      waStHealthy: "健康",
-      waStWeak: "薄弱",
-      waStBottleneck: "最大瓶颈",
-      waSt1Note: "高频巡检建单快，但各链队列冷热不均，闲置 Bot 仍在 10 分钟空转。",
-      waSt2Note: "共享 RPC 契约开发到一半才对齐，导致多单出现 3–4 个返工 PR。",
-      waSt3Note: "23 次 Codex 与 Antigravity 并行 Worker 零失败，7 天合并 98 个 PR。",
-      waSt4Note: "缺少串行发布锁与上线前浸泡门禁，滞后验证任务直接覆盖线上版本。",
-      waSt5Note: "运维告警绕过常驻 Owner，8 个自动验收通过的高优单滞留未关单。",
-      waVerdictTag: "核心盲区",
-      waVerdictText: "编码吞吐极强，但质量在 <strong>验证与发布</strong> 严重泄漏：缺少发布锁与浸泡门禁，导致故障穿透到线上、倒逼 <code>@ops-watchdog</code> 整点救火。",
-      waRoleOverloaded: "严重过载",
-      waRoleLate: "偏后置救火",
-      waRoleOverlap: "职责重叠",
-      waRoleZombie: "僵尸冗余",
-      waRole1: "独自承担 74% 的 Worker（17/23），却与运维 Bot 零 A2A 直连，线上异常全靠人工转发。",
-      waRole2: "整点故障定位精准，但 17 条告警全部单线发给临时会话，且热改宿主机参数缺少回退基线。",
-      waRole3: "临时会话实质充当了「影子总控」（收 23/48 条 A2A），与常驻 Owner 无锁并行发版引发覆盖事故。",
-      waRole4: "与现役 Owner 职责 100% 重叠，已处于 Killed 僵尸态、0 产出且污染常驻花名册。",
+      heroGithub: "GitHub ↗",
+      stageTitle: "一张星图，<em>双端同频。</em>",
+      stageTab0: "神经星图",
+      stageTab1: "手机端 2.0",
+      stageTab2: "跨机漫游",
+      stageLiveMeta: "3 节点 · 6/30 并发",
+      swarmHintAuto: "自动脉动中 · 点击节点聚焦",
+      swarmHintPaused: "已暂停轮播 · 点击任意节点",
+      swarmHintLocked: "已锁定：",
+      svgOps: "Ops 哨兵",
+      svgGateSub: "发版锁",
+      svgMobile: "手机端",
+      traceAutoLabel: "自动轮播焦点",
+      tracePause: "暂停",
+      traceResume: "继续",
+      mobTag: "X25519 + Ed25519 · 零明文中继",
+      mobTitle: "扫码 30 秒，集群装进口袋。",
+      mobSub: "桌面端登录即出码，普通成员也能自助绑定。出门照样看星图、语音派活、秒批阻塞单。",
+      mobChip1: "加密语音派活",
+      mobChip2: "离线加密推送",
+      mobChip3: "3 步新建会话",
+      phoneAskTitle: "等待确认 · #2874",
+      phoneAskJustNow: "刚刚",
+      phoneAskBody: "允许将 <code>handlers.go</code> 加入热修白名单？",
+      phoneApproveBtn: "一键批准",
+      phoneReplyBtn: "回复",
+      phoneApproved: "✓ E2EE 已批准 · Mac mini 恢复执行",
+      phoneVoiceHint: "按住语音给 Owner 派活…",
+      phoneNavMesh: "总控",
+      phoneNavTasks: "任务·1",
+      phoneNavCompute: "算力",
+      phoneNavAuto: "自动",
+      roamTitle: "公司直连，出门漫游，零 VPN。",
+      roamSub: "切换网络状态，体验毫秒级双路无感漫游与局域网 IP 自愈。",
+      roamLanBtn: "局域网直连",
+      roamRelayBtn: "异地 E2EE 中继",
+      roamClient: "桌面 / 手机端",
+      roamHost: "Mac mini 常驻底座",
+      roamHostSub: "20 并发 · 24/7",
+      roamLanIp: "192.168.5.163",
+      roamRelayIp: "5G / 家庭网络",
+      roamLanLatency: "2ms · 局域网直连",
+      roamRelayLatency: "26ms · E2EE 中继",
+      roamLanProto: "mDNS 自动发现 · IP 变动自愈",
+      roamRelayProto: "X25519 端到端加密 · Cloudflare DO",
+      insideTitle: "六大能力，<em>即装即用。</em>",
+      c1Title: "活体神经星图",
+      c1Body: "派发与 A2A 实时脉冲，点选任意节点即刻溯源。",
+      c2Title: "掌上加密总控",
+      c2Body: "语音派活、秒批阻塞与离线推送，全链路零明文。",
+      c3Title: "双路无感漫游",
+      c3Body: "BYO Cloudflare 中继免配 VPN，切网自动自愈。",
+      c4Title: "额度与模型分层",
+      c4Body: "难活直达旗舰、子任务轻量并行，内置防卡死看门狗。",
+      c5TagPriv: "私有",
+      c5TagLan: "内网可见",
+      c5Title: "空间隔离 · 自助绑手机",
+      c5Body: "可见范围随时切换，普通成员扫码即可自助连手机。",
+      c6Title: "一键交班 · 随处调起",
+      c6Body: "合盖无损转交常驻机，外部客户端原生 A2A 协同。",
+      proofTitle: "不止并行，<em>更能自主进化。</em>",
+      proofTab0: "80 秒自主回滚",
+      proofTab1: "7 天组织诊断",
+      proofLogMeta: "● 真实生产切片 · 0 次人工介入",
+      proofReplay: "↻ 重放 80s 闭环",
+      ps1Title: "修复 PR #1598 并上线",
+      ps1Body: "定位超限 500 并经 A2A 通知运维哨兵独立验收。",
+      ps2Title: "捕获 105 次 500 → 自动回滚",
+      ps2Body: "发现并发旧发版覆盖，80 秒原子切回健康版本。",
+      ps3Title: "稳态 0 报错闭环",
+      ps3Body: "确认无并发残留，战报自动同步至手机端。",
+      auditMeta: "● 7 天只读诊断 · GitHub + A2A 全量证据",
+      auditZeroEdit: "全程零代码改动",
+      waKpiClose: "中位关单",
+      waKpiFirstPass: "PR 首过率",
+      waKpiBlindspot: "核心盲区",
+      waBlindspotVal: "发版无锁",
+      waKpiAction: "一键落地",
       waActAdd: "+ 增设角色",
-      waActUpdate: "✎ 调整边界",
-      waActPause: "⏸ 精简 / 暂停",
-      waProp1Title: "新增「Release & E2E Gatekeeper」统一发布门禁官",
-      waProp1Desc: "建立串行发布锁、10 分钟上线前浸泡与查询基线校验，并对线上稳态满 1 小时的自动验收单自动关单。",
-      waProp2Title: "重构运维 Bot 告警路由并加 15 分钟自动回滚护栏",
-      waProp2Desc: "直接追加按链直达常驻 Owner 的 A2A 路由规则，宿主机参数调优后 p95 恶化超 30% 自动回退。",
-      waProp3Title: "下线僵尸 Bot「legacy-night-bot」并收口夜间值守",
-      waProp3Desc: "停用重复定时任务、归档僵尸槽位，并降低低负载 Owner 轮询频率以承接公共跨链任务。",
+      waProp1Title: "新增 Release & E2E Gatekeeper",
+      waProp1Desc: "建立串行发版锁与 10 分钟浸泡门禁，终结并发覆盖。",
       waBtnAdd: "一键创建常驻 Bot",
-      waBtnUpdate: "应用职责更新",
-      waBtnPause: "暂停并归档",
-      waBtnDone: "✓ 已落地",
-      waFoot1: "Plan 只读模式 · 诊断全程不改一行代码",
-      waFoot2: "GitHub + A2A 全量证据",
-      waFoot3: "历史趋势对比",
-      waFoot4: "组织方案一键落地",
-      compEyebrow: "MESH 命令行与多机扩展",
-      compTitle: "从一台 Mac 起步。<br /><em>扩展至你的每一台主机。</em>",
-      compLead: "一条配对命令，即可通过局域网或 Tailscale 将 MacBook、常驻 Mac mini 与 Linux 机器连成集群。",
-      compSub: "启动即自动同步内置 mesh CLI 与 Skill 到 Antigravity、Codex 与 Claude Code，并支持官方边缘或自建控制平面双源原子更新。",
+      waBtnDone: "✓ 已创建常驻 Bot",
+      compEyebrow: "秒级部署",
+      compTitle: "一台起步，<br /><em>无限扩展。</em>",
+      compLead: "macOS 桌面端开箱即用，Mac mini、Linux 节点与自建中继一行接入。",
       dlDmgCta: "下载 macOS 版 (Apple Silicon)",
       dlZip: "下载 .zip 归档",
       dlChangelog: "更新日志 →",
       dlFeedback: "问题反馈 ↗",
       dlLinuxLabel: "Linux / 无头服务器节点一键安装",
       dlVerifyToggle: "首次打开命令与 SHA-256 校验值",
-      footerIssues: "问题反馈 ↗",
       closeEyebrow: "为多机并行研发而生",
-      closeTitle: "下一次交付，<br />从 <em>A.ME</em> 开始。",
-      closeSub: "现已支持 macOS Apple Silicon · 通过 amesh.dev 全球边缘自动原子更新。",
-      copy: "复制",
+      closeTitle: '下一次交付，从 <em class="accent-shimmer">A.ME</em> 开始。',
+      footerIssues: "问题反馈 ↗",
+      copy: "Copy",
       copied: "已复制",
       clEyebrow: "版本历史",
       clTitle: "每一次发布，<em>每一处进化。</em>",
@@ -246,23 +232,232 @@
       clEmpty: "暂未发布版本。",
     },
   };
+  dict.zh.copy = "复制";
+
+  const swarmNodes = {
+    en: {
+      owner: {
+        badge: "ACTIVE",
+        title: "@API Owner",
+        meta: "Mac mini · Gemini 4 · LAN visible",
+        desc: "Dispatches isolated worktrees while routing child workers to fast, cost-efficient tiers.",
+        links: [
+          ["Dispatch → #1", "PR #2518", "#a5b4fc"],
+          ["A2A ⇄ Gatekeeper", "2m ago", "#ff8da1"],
+        ],
+      },
+      w1: {
+        badge: "CODING",
+        title: "Worker #1",
+        meta: "Mac mini · Codex · isolated branch",
+        desc: "Implements fixes and unit tests inside an isolated Git worktree and reports verified diffs.",
+        links: [
+          ["Parent ← Owner", "Dispatch", "#a5b4fc"],
+          ["Tests", "All green ✓", "#34d399"],
+        ],
+      },
+      w2: {
+        badge: "CROSS-NODE",
+        title: "Worker #2",
+        meta: "MacBook · Claude 100% headroom",
+        desc: "Automatically placed on the node with highest remaining quota to avoid rate-limit stalls.",
+        links: [
+          ["Quota", "100% free", "#34d399"],
+          ["Sync", "Auto-return", "#a5b4fc"],
+        ],
+      },
+      ops: {
+        badge: "24/7 CRON",
+        title: "@Ops Watchdog",
+        meta: "Mac mini · 10m telemetry sweep",
+        desc: "Catches post-deploy regressions, rolls back atomically in 80s, and alerts the chain owner via A2A.",
+        links: [
+          ["A2A → Owner", "Live alert", "#ff8da1"],
+          ["Uptime", "0 errors", "#34d399"],
+        ],
+      },
+      gate: {
+        badge: "SOAK GATE",
+        title: "@Release Gatekeeper",
+        meta: "Serialized lock · 10m soak check",
+        desc: "Guards merges and sends human-decision blockers to your phone over X25519 E2EE push.",
+        links: [
+          ["Push → Mobile", "X25519", "#34d399"],
+          ["A2A ⇄ Owner", "Batching", "#ff8da1"],
+        ],
+      },
+      mobile: {
+        badge: "E2EE LIVE",
+        title: "A.ME Mobile 2.0",
+        meta: "BYO Cloudflare DO · Zero VPN",
+        desc: "Live swarm graph, encrypted voice prompts, and 1-tap approvals right from your pocket.",
+        links: [
+          ["Transport", "Dual-path", "#34d399"],
+          ["Pairing", "Self-service QR", "#a5b4fc"],
+        ],
+      },
+    },
+    zh: {
+      owner: {
+        badge: "ACTIVE",
+        title: "@API Owner",
+        meta: "Mac mini · Gemini 4 · 内网可见",
+        desc: "并行派发隔离 Worktree，自动将子任务路由至高性价比轻量模型档位。",
+        links: [
+          ["Dispatch → #1", "PR #2518", "#a5b4fc"],
+          ["A2A ⇄ Gatekeeper", "2m 前", "#ff8da1"],
+        ],
+      },
+      w1: {
+        badge: "CODING",
+        title: "Worker #1",
+        meta: "Mac mini · Codex · 独立分支",
+        desc: "在隔离 Git Worktree 中自主修复并跑通单测，完成后自动回报 Diff 证据。",
+        links: [
+          ["Parent ← Owner", "Dispatch", "#a5b4fc"],
+          ["Tests", "全绿 ✓", "#34d399"],
+        ],
+      },
+      w2: {
+        badge: "CROSS-NODE",
+        title: "Worker #2",
+        meta: "MacBook · Claude 100% 余量",
+        desc: "按实时模型组余量自动跨机落点，告别 5 小时限流干等。",
+        links: [
+          ["额度余量", "100% 空闲", "#34d399"],
+          ["结果回传", "自动同步", "#a5b4fc"],
+        ],
+      },
+      ops: {
+        badge: "24/7 CRON",
+        title: "@Ops 哨兵",
+        meta: "Mac mini · 每 10m 巡检",
+        desc: "监测到并发旧发版引发 500，80 秒原子回滚并经 A2A 直达对应 Owner。",
+        links: [
+          ["A2A → Owner", "实时告警", "#ff8da1"],
+          ["线上状态", "0 报错", "#34d399"],
+        ],
+      },
+      gate: {
+        badge: "SOAK GATE",
+        title: "@Release Gatekeeper",
+        meta: "串行发版锁 · 10m 浸泡",
+        desc: "统一把关合入验收，关键拍板经 X25519 端到端加密直推手机。",
+        links: [
+          ["Push → 手机", "X25519", "#34d399"],
+          ["A2A ⇄ Owner", "合批验收", "#ff8da1"],
+        ],
+      },
+      mobile: {
+        badge: "E2EE LIVE",
+        title: "A.ME 手机端 2.0",
+        meta: "BYO Cloudflare DO · 零 VPN",
+        desc: "通勤随时查看活体星图、按住语音派活与一键解除阻塞审批。",
+        links: [
+          ["连接方式", "双路漫游", "#34d399"],
+          ["成员配对", "扫码自助", "#a5b4fc"],
+        ],
+      },
+    },
+  };
 
   const cliSamples = {
-    transfer: `<span style="color:#ff5e7e">$</span> mesh transfer swarm-lead --node "Mac mini" \\\n    --prompt "Continue backend issues overnight"\n\n<span style="color:#34d399">✓</span> Stopped laptop run (worktree preserved)\n<span style="color:#34d399">✓</span> Synced context &amp; cron → <strong style="color:#fff">Mac mini</strong>\n<span style="color:#34d399">✓</span> Native A2A live · MacBook ⇄ Mac mini`,
-    discover: `<span style="color:#ff5e7e">$</span> mesh discover --json\n{\n  "hint": "<span style="color:#34d399">Mac mini · AGY 96%, Codex 88%</span>",\n  "nodes": [\n    { "node": "Mac mini", "slots": "2/10", "up": true },\n    { "node": "MacBook",  "slots": "1/10", "mode": "collab" },\n    { "node": "Linux-01", "slots": "1/10", "up": true }\n  ]\n}`,
-    join: `<span style="color:#ff5e7e">$</span> mesh join --control http://192.168.5.217:7878 \\\n    --token join_8f2a...c91d --name "Mac mini"\n\n<span style="color:#34d399">✓</span> Authenticated &amp; paired to cluster\n<span style="color:#34d399">✓</span> Probed engines: Antigravity (96%), Codex (88%)\n<span style="color:#34d399">✓</span> Detached node online · ready for swarms`,
-    linux: `<span style="color:#ff5e7e">$</span> curl -fsSL https://amesh.dev/install.sh | sh\n<span style="color:#34d399">✓</span> Installed mesh (linux/x64) → ~/.local/bin/mesh\n\n<span style="color:#ff5e7e">$</span> mesh join --control http://100.64.0.12:7878 \\\n    --token join_8f2a...c91d --name "Linux-01"\n<span style="color:#34d399">✓</span> Headless node online over Tailscale · 0 ports exposed`,
+    relay: `$ mesh relay deploy --byo-cloudflare\n✓ Exported locked Cloudflare DO Worker\n✓ X25519 + Ed25519 E2EE tunnel online\n✓ Scan QR in A.ME Desktop to pair mobile`,
+    transfer: `$ mesh transfer api-owner --node "Mac mini"\n✓ Context, memory & cron synced\n✓ Running 24/7 on Mac mini (0 interruption)\n✓ Native A2A live · MacBook ⇄ Mac mini`,
+    discover: `$ mesh discover\n● Mac mini   online   4/20 slots   Gemini 96%  Codex 85%\n● MacBook    online   1/10 slots   Claude 100%\n● gpu-box    online   0/8  slots   E2EE Relay`,
+    linux: `$ curl -fsSL https://amesh.dev/install.sh | sh\n$ mesh join --token join_8f2a...c91d --name "gpu-box"\n✓ Headless node online · 0 ports exposed`,
   };
 
   let lang = (() => {
     try {
-      const s = localStorage.getItem("amesh.lang");
-      if (s === "en" || s === "zh") return s;
+      const saved = localStorage.getItem("amesh.lang");
+      if (saved === "en" || saved === "zh") return saved;
     } catch {}
     return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
   })();
 
-  let currentSlide = 0;
+  let activeNodeId = "owner";
+  let autoCycle = true;
+  let roamMode = "lan";
+  let phoneApproved = false;
+
+  function renderTrace(id) {
+    activeNodeId = id;
+    const data = swarmNodes[lang][id] || swarmNodes.en.owner;
+    const badge = document.getElementById("trace-badge");
+    const title = document.getElementById("trace-title");
+    const meta = document.getElementById("trace-meta");
+    const desc = document.getElementById("trace-desc");
+    const links = document.getElementById("trace-links");
+    if (!title) return;
+    if (badge) badge.textContent = data.badge;
+    title.textContent = data.title;
+    if (meta) meta.textContent = data.meta;
+    if (desc) desc.textContent = data.desc;
+    if (links) {
+      links.innerHTML = data.links
+        .map(([l, r, c]) => `<div class="trace-link-row"><span style="color:${c}">${l}</span><span style="color:var(--muted)">${r}</span></div>`)
+        .join("");
+    }
+    document.querySelectorAll("[data-swarm-node]").forEach(node => {
+      node.classList.toggle("is-selected", node.getAttribute("data-swarm-node") === id);
+    });
+    updateSwarmTicker();
+  }
+
+  function updateSwarmTicker() {
+    const ticker = document.getElementById("swarm-live-ticker");
+    const cycleBtn = document.getElementById("trace-cycle-btn");
+    const t = dict[lang];
+    if (cycleBtn) cycleBtn.textContent = autoCycle ? t.tracePause : t.traceResume;
+    if (!ticker) return;
+    if (autoCycle) {
+      ticker.textContent = t.swarmHintAuto;
+    } else {
+      const name = swarmNodes[lang][activeNodeId]?.title || activeNodeId;
+      ticker.textContent = `${t.swarmHintLocked} ${name}`;
+    }
+  }
+
+  function renderRoam(mode) {
+    roamMode = mode;
+    const t = dict[lang];
+    const box = document.getElementById("roam-link-box");
+    const ip = document.getElementById("roam-client-ip");
+    const lat = document.getElementById("roam-latency");
+    const proto = document.getElementById("roam-proto");
+    document.querySelectorAll("[data-roam]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-roam") === mode);
+    });
+    if (!box) return;
+    const isRelay = mode === "relay";
+    box.classList.toggle("is-relay", isRelay);
+    if (ip) ip.textContent = isRelay ? t.roamRelayIp : t.roamLanIp;
+    if (lat) lat.textContent = isRelay ? t.roamRelayLatency : t.roamLanLatency;
+    if (proto) proto.textContent = isRelay ? t.roamRelayProto : t.roamLanProto;
+  }
+
+  function renderPhoneApproval() {
+    const wrap = document.getElementById("phone-approve-actions");
+    if (!wrap) return;
+    const t = dict[lang];
+    if (phoneApproved) {
+      wrap.innerHTML = `<button type="button" class="phone-approved-msg" id="phone-approved-reset">${t.phoneApproved}</button>`;
+      document.getElementById("phone-approved-reset")?.addEventListener("click", () => {
+        phoneApproved = false;
+        renderPhoneApproval();
+      });
+    } else {
+      wrap.innerHTML = `
+        <button type="button" class="phone-approve-btn" id="phone-approve-btn">${t.phoneApproveBtn}</button>
+        <button type="button" class="phone-reply-btn" id="phone-reset-btn">${t.phoneReplyBtn}</button>
+      `;
+      document.getElementById("phone-approve-btn")?.addEventListener("click", () => {
+        phoneApproved = true;
+        renderPhoneApproval();
+      });
+    }
+  }
 
   function applyLang(next) {
     lang = next;
@@ -277,90 +472,236 @@
       const k = el.getAttribute("data-i18n-html");
       if (k && t[k]) el.innerHTML = t[k];
     });
-    const cap = document.getElementById("slide-caption");
-    if (cap) cap.textContent = t[`slideCap${currentSlide}`] || "";
     const btn = document.getElementById("lang-toggle");
     if (btn) btn.textContent = next === "zh" ? "EN" : "中文";
     document.querySelectorAll("[data-audit-apply].is-done").forEach(el => {
       el.textContent = t.waBtnDone;
     });
+    renderTrace(activeNodeId);
+    renderRoam(roamMode);
+    renderPhoneApproval();
   }
 
   applyLang(lang);
   document.getElementById("lang-toggle")?.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
 
-  // Wire optional community links (X / Discord) when configured
   for (const [key, url] of Object.entries(COMMUNITY_LINKS)) {
     if (!url) continue;
     document.querySelectorAll(`[data-community="${key}"]`).forEach(el => {
       el.setAttribute("href", url);
       el.hidden = false;
     });
-    document.querySelectorAll(`[data-community-sep="${key}"]`).forEach(el => {
-      el.hidden = false;
+  }
+
+  // ===== 1. Hero Interactive Synaptic Mesh Canvas =====
+  const heroCanvas = document.getElementById("hero-canvas");
+  if (heroCanvas && heroCanvas.getContext && !prefersReducedMotion) {
+    const ctx = heroCanvas.getContext("2d");
+    let cw = 0;
+    let ch = 0;
+    const nodes = [];
+    const pulses = [];
+    const mouse = { x: -999, y: -999 };
+    const parent = heroCanvas.parentElement;
+
+    function resizeHero() {
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = rect.width;
+      ch = rect.height;
+      heroCanvas.width = cw * dpr;
+      heroCanvas.height = ch * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (nodes.length === 0) {
+        const count = Math.min(34, Math.max(16, Math.floor(cw / 40)));
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: Math.random() * cw,
+            y: Math.random() * ch,
+            vx: (Math.random() - 0.5) * 0.26,
+            vy: (Math.random() - 0.5) * 0.26,
+            r: 1.4 + Math.random() * 1.5,
+            crimson: Math.random() < 0.45,
+          });
+        }
+      }
+    }
+
+    window.addEventListener("resize", resizeHero);
+    parent?.addEventListener("mousemove", e => {
+      const r = heroCanvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
     });
-  }
-
-  // Showcase 3-tab switcher
-  const tabButtons = Array.from(document.querySelectorAll("[data-slide]"));
-  const slideImgs = Array.from(document.querySelectorAll("[data-slide-img]"));
-  const slideCap = document.getElementById("slide-caption");
-  const slideIdx = document.getElementById("slide-index");
-
-  function setSlide(i) {
-    currentSlide = i;
-    tabButtons.forEach((b, idx) => b.classList.toggle("active", idx === i));
-    slideImgs.forEach((img, idx) => img.classList.toggle("active", idx === i));
-    if (slideCap) slideCap.textContent = dict[lang][`slideCap${i}`] || "";
-    if (slideIdx) slideIdx.textContent = `0${i + 1} / 03`;
-  }
-  tabButtons.forEach((b, i) => b.addEventListener("click", () => setSlide(i)));
-
-  // Companion CLI tabs
-  const cliOut = document.getElementById("cli-output");
-  const cliBtns = Array.from(document.querySelectorAll("[data-cli]"));
-  function setCli(k) {
-    if (!cliOut || !cliSamples[k]) return;
-    cliOut.innerHTML = cliSamples[k];
-    cliBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-cli") === k));
-  }
-  if (cliBtns.length) {
-    cliBtns.forEach(b => b.addEventListener("click", () => setCli(b.getAttribute("data-cli"))));
-    setCli("transfer");
-  }
-
-  // Emergent A2A timeline replay
-  const replayBtn = document.getElementById("replay-a2a");
-  const emSteps = document.querySelectorAll("[data-em-step]");
-  let replayTimers = [];
-  if (replayBtn && emSteps.length) {
-    replayBtn.addEventListener("click", () => {
-      replayTimers.forEach(clearTimeout);
-      replayTimers = [];
-      emSteps.forEach(el => {
-        el.classList.remove("em-pulse");
-        el.classList.add("em-hidden");
-      });
-      emSteps.forEach((el, idx) => {
-        const t = setTimeout(() => {
-          el.classList.remove("em-hidden");
-          el.classList.add("em-pulse");
-        }, 220 + idx * 720);
-        replayTimers.push(t);
-      });
+    parent?.addEventListener("mouseleave", () => {
+      mouse.x = -999;
+      mouse.y = -999;
     });
+    resizeHero();
+
+    function drawHero() {
+      ctx.clearRect(0, 0, cw, ch);
+      for (const n of nodes) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > cw) n.vx *= -1;
+        if (n.y < 0 || n.y > ch) n.vy *= -1;
+      }
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 175) {
+            const alpha = (1 - dist / 175) * 0.16;
+            ctx.strokeStyle = a.crimson ? `rgba(255,77,109,${alpha})` : `rgba(129,140,248,${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+            if (pulses.length < 8 && Math.random() < 0.0007) {
+              pulses.push({ a, b, t: 0, speed: 0.011 + Math.random() * 0.011, crimson: a.crimson });
+            }
+          }
+        }
+        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+        if (md < 180) {
+          ctx.strokeStyle = `rgba(255,107,134,${(1 - md / 180) * 0.34})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
+        }
+      }
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        p.t += p.speed;
+        if (p.t >= 1) {
+          pulses.splice(i, 1);
+          continue;
+        }
+        const x = p.a.x + (p.b.x - p.a.x) * p.t;
+        const y = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.fillStyle = p.crimson ? "rgba(255,107,134,0.9)" : "rgba(129,140,248,0.9)";
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      for (const n of nodes) {
+        ctx.fillStyle = n.crimson ? "rgba(255,95,126,0.52)" : "rgba(165,180,252,0.44)";
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(drawHero);
+    }
+    requestAnimationFrame(drawHero);
   }
 
-  // Workflow Audit interactive tabs & 1-click preview buttons
-  const auditTabs = Array.from(document.querySelectorAll("[data-audit-tab]"));
-  const auditPanes = Array.from(document.querySelectorAll("[data-audit-pane]"));
-  auditTabs.forEach(tab => {
+  // ===== 2. Stage Tabs & Traveling Neural Swarm Photons =====
+  const stageLabels = ["NEURAL SWARM · LIVE", "MOBILE 2.0 · E2EE COMMAND DECK", "DUAL-PATH ROAMING · ZERO VPN"];
+  const stageTabs = Array.from(document.querySelectorAll("[data-stage-tab]"));
+  const stagePanes = Array.from(document.querySelectorAll("[data-stage-pane]"));
+  stageTabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-audit-tab");
-      auditTabs.forEach(t => t.classList.toggle("active", t === tab));
-      auditPanes.forEach(p => p.classList.toggle("active", p.getAttribute("data-audit-pane") === target));
+      const idx = Number(tab.getAttribute("data-stage-tab"));
+      stageTabs.forEach((b, i) => b.classList.toggle("active", i === idx));
+      stagePanes.forEach((p, i) => p.classList.toggle("active", i === idx));
+      const lbl = document.getElementById("stage-chrome-label");
+      if (lbl && stageLabels[idx]) lbl.textContent = stageLabels[idx];
     });
   });
+
+  if (document.getElementById("path-ow1") && !prefersReducedMotion) {
+    const photons = [
+      { dot: document.getElementById("photon-1"), path: document.getElementById("path-ow1"), speed: 0.006, offset: 0 },
+      { dot: document.getElementById("photon-2"), path: document.getElementById("path-og"), speed: 0.007, offset: 0.35 },
+      { dot: document.getElementById("photon-3"), path: document.getElementById("path-gm"), speed: 0.0056, offset: 0.68 },
+      { dot: document.getElementById("photon-4"), path: document.getElementById("path-opso"), speed: 0.0068, offset: 0.16 },
+    ];
+    function stepPhotons() {
+      for (const s of photons) {
+        if (!s.dot || !s.path) continue;
+        s.offset = (s.offset + s.speed) % 1;
+        const pt = s.path.getPointAtLength(s.path.getTotalLength() * s.offset);
+        s.dot.setAttribute("cx", pt.x.toFixed(1));
+        s.dot.setAttribute("cy", pt.y.toFixed(1));
+      }
+      requestAnimationFrame(stepPhotons);
+    }
+    requestAnimationFrame(stepPhotons);
+  }
+
+  const nodeOrder = ["owner", "w1", "w2", "ops", "gate", "mobile"];
+  let cycleIdx = 0;
+  document.querySelectorAll("[data-swarm-node]").forEach(el => {
+    const activate = () => {
+      const id = el.getAttribute("data-swarm-node");
+      if (!id) return;
+      autoCycle = false;
+      renderTrace(id);
+    };
+    el.addEventListener("click", activate);
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    });
+  });
+  document.getElementById("trace-cycle-btn")?.addEventListener("click", () => {
+    autoCycle = !autoCycle;
+    updateSwarmTicker();
+  });
+  if (document.getElementById("trace-title") && !prefersReducedMotion) {
+    setInterval(() => {
+      if (!autoCycle) return;
+      cycleIdx = (cycleIdx + 1) % nodeOrder.length;
+      renderTrace(nodeOrder[cycleIdx]);
+    }, 3200);
+  }
+
+  // Roaming toggle
+  document.querySelectorAll("[data-roam]").forEach(btn => {
+    btn.addEventListener("click", () => renderRoam(btn.getAttribute("data-roam") || "lan"));
+  });
+
+  // ===== 3. Proof Theater (80s Auto-Rollback <-> 7-Day Org Audit) =====
+  const proofTabs = Array.from(document.querySelectorAll("[data-proof-tab]"));
+  const proofPanes = Array.from(document.querySelectorAll("[data-proof-pane]"));
+  const proofSteps = Array.from(document.querySelectorAll("[data-proof-step]"));
+  let proofTimers = [];
+
+  proofTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const idx = Number(tab.getAttribute("data-proof-tab"));
+      proofTabs.forEach((b, i) => b.classList.toggle("active", i === idx));
+      proofPanes.forEach((p, i) => p.classList.toggle("active", i === idx));
+    });
+  });
+
+  function setProofStep(idx) {
+    proofSteps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+  }
+  function replayProof() {
+    proofTimers.forEach(clearTimeout);
+    proofTimers = [];
+    proofSteps.forEach(s => s.classList.remove("is-active"));
+    proofSteps.forEach((_, idx) => {
+      proofTimers.push(setTimeout(() => setProofStep(idx), 160 + idx * 950));
+    });
+  }
+  document.getElementById("replay-proof-btn")?.addEventListener("click", replayProof);
+  if (proofSteps.length && !prefersReducedMotion) {
+    setInterval(() => {
+      if (!proofPanes[0]?.classList.contains("active")) return;
+      const cur = proofSteps.findIndex(s => s.classList.contains("is-active"));
+      setProofStep((cur + 1) % proofSteps.length);
+    }, 2900);
+  }
+
   document.querySelectorAll("[data-audit-apply]").forEach(btn => {
     btn.addEventListener("click", () => {
       const applied = btn.classList.toggle("is-done");
@@ -370,6 +711,49 @@
     });
   });
 
+  // ===== 4. CLI Typing Effect =====
+  const cliOut = document.getElementById("cli-output");
+  const cliBtns = Array.from(document.querySelectorAll("[data-cli]"));
+  let typeTimer = null;
+  function setCli(key, instant) {
+    if (!cliOut || !cliSamples[key]) return;
+    cliBtns.forEach(b => b.classList.toggle("active", b.getAttribute("data-cli") === key));
+    clearInterval(typeTimer);
+    const full = cliSamples[key];
+    if (instant || prefersReducedMotion) {
+      cliOut.textContent = full;
+      return;
+    }
+    cliOut.textContent = "";
+    let i = 0;
+    typeTimer = setInterval(() => {
+      cliOut.textContent += full.slice(i, i + 3);
+      i += 3;
+      if (i >= full.length) clearInterval(typeTimer);
+    }, 15);
+  }
+  if (cliBtns.length) {
+    cliBtns.forEach(b => b.addEventListener("click", () => setCli(b.getAttribute("data-cli"), false)));
+    setCli("relay", true);
+  }
+
+  // ===== 5. Scroll Reveal =====
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add("is-visible"));
+  }
+
+  // ===== 6. Clipboard Copy =====
   function wireCopy(btn, getText) {
     btn.addEventListener("click", async () => {
       const txt = getText();
@@ -383,6 +767,7 @@
   }
   document.querySelectorAll("[data-copy]").forEach(btn => wireCopy(btn, () => btn.getAttribute("data-copy") || ""));
 
+  // ===== 7. Dynamic Release & Changelog Hydration =====
   function formatSize(bytes) {
     return bytes && Number.isFinite(bytes) ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : "";
   }
