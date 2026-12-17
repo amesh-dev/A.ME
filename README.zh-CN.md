@@ -1,0 +1,193 @@
+<h1 align="center">
+  <a href="https://amesh.dev"><img src="public/assets/logo.png" alt="A.ME" width="56" valign="middle" /></a>&nbsp; A.ME
+</h1>
+
+<p align="center">
+  <a href="https://github.com/wp3xpp/A.ME"><img src="https://img.shields.io/github/stars/wp3xpp/A.ME?style=flat&amp;label=%E2%98%85&amp;color=F43F5E" alt="GitHub stars" /></a>
+  <a href="https://github.com/wp3xpp/A.ME/releases"><img src="https://img.shields.io/github/v/release/wp3xpp/A.ME?style=flat&amp;color=6366F1" alt="Latest release" /></a>
+  <a href="https://amesh.dev"><img src="https://img.shields.io/badge/website-amesh.dev-111827?style=flat" alt="Website: amesh.dev" /></a>
+  <img src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-10B981?style=flat" alt="Supported platforms: macOS, Linux, Windows" />
+</p>
+
+<p align="center">
+  <sub><a href="README.md">English</a> · <strong>简体中文</strong></sub>
+</p>
+
+<h2 align="center">多机编排。随身掌控。</h2>
+
+<p align="center">
+  本地优先的跨机 AI 编程 Agent 控制面——把 MacBook、Mac mini、Linux 服务器上的 <strong>Antigravity</strong>、<strong>Codex</strong> 与 <strong>Claude Code</strong> 织成一张算力网，搭配端到端加密 <strong>手机端 2.0</strong>，复用已有订阅，零 API 加价、零 VPN。
+</p>
+
+<h3 align="center">
+  <a href="https://amesh.dev"><ins>下载 A.ME</ins></a>
+  &nbsp;·&nbsp;
+  <a href="https://amesh.dev/guide"><ins>快速上手与迁移指南 →</ins></a>
+  &nbsp;·&nbsp;
+  <a href="https://amesh.dev/changelog"><ins>更新日志</ins></a>
+</h3>
+
+<p align="center">
+  <img src="public/assets/art/showcase-swarm.webp" alt="A.ME 活体神经星图，在 Mac mini、MacBook 与 Linux 隔离 Git worktree 中并行编排 AI 编程 Agent" width="960" />
+</p>
+
+---
+
+## 核心能力
+
+<table>
+<tr>
+<td width="48%" valign="middle">
+
+### 活体神经星图 · 隔离并行 Worktree
+
+把复杂需求交给模块 Owner，自动拆分并派发多路子 Worker 在独立 Git Worktree 中并行开发，实时追踪 A2A 协同脉络、审阅 Diff，再统一收口到唯一的串行 Release Gatekeeper 浸泡验收发版——彻底告别分支打架与并发覆盖。
+
+[查看快速上手 →](https://amesh.dev/guide)
+
+</td>
+<td width="52%">
+  <img src="public/assets/art/showcase-workspace.webp" alt="A.ME 工作台，支持内联 Mermaid 架构图、单测验收徽章与内置 mesh CLI 终端" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="48%" valign="middle">
+
+### 实时额度感知 · 高难与子任务模型分层
+
+不再死等单机 5 小时限流。A.ME 实时监测全集群各模型组余量并跨机动态落点：旗舰推理模型留给 Owner 与复杂排障，常规子 Worker 自动走高性价比平衡档并行推进，内置防卡死与限流自动切换看门狗。
+
+[了解五条生产法则 →](https://amesh.dev/guide#rules)
+
+</td>
+<td width="52%">
+  <img src="public/assets/art/showcase-quota.webp" alt="A.ME 集群工作台实时展示 Mac mini、MacBook Pro 与 Linux 节点的 Antigravity、Codex 与 Claude Code 额度余量" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="48%" valign="middle">
+
+### 7×24 常驻 Bot 团队 · 脱离式无损底座
+
+在常驻 Mac mini 或 Linux 主机上运行领域 Owner、发版把关官与运维哨兵，支持 Cron 定时巡检与纯 Markdown 热记忆（`SOUL.md` 与 `memory/`）。更新或关闭桌面端 `A.ME.app` 时，后台脱离式节点保持所有运行中 Agent 零中断。
+
+[查看 Agent 自动迁移协议 →](https://amesh.dev/migrate.md)
+
+</td>
+<td width="52%">
+  <img src="public/assets/art/card-sidecar.webp" alt="7x24 常驻 Bot 定时巡检与桌面端更新期间零中断的脱离式节点守护" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="48%" valign="middle">
+
+### 下班一键交班 · 外部客户端随处调起
+
+离开工位？一键把运行中的上下文、记忆与定时任务无损转交给 Mac mini 彻夜推进，开盖随时无缝收班。也可以在 Antigravity、Claude Code 或 Codex 里直接呼出 `$agentmesh` 经原生 A2A 跨机派活。
+
+[日常高效节奏 →](https://amesh.dev/guide#daily)
+
+</td>
+<td width="52%">
+  <img src="public/assets/art/card-handoff.webp" alt="MacBook 与 Mac mini 一键无损交班，以及从 Antigravity、Claude Code、Codex 直接发起原生 A2A 协作" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="48%" valign="middle">
+
+### 双路无感漫游 · 零 VPN 手机端 2.0（E2EE）
+
+公司局域网走毫秒级直连并支持 mDNS IP 变动自愈；出门切 5G / 家庭网络无缝漫游至你自己的 **Cloudflare Durable Objects 私有中继**（免费套餐即可），全程 **X25519 + Ed25519 端到端加密**。**零 VPN、零 OAuth 配置**——管理员与普通成员均可在桌面端扫码自助绑手机，通勤随时看星图、语音派活、一键批准阻塞单。
+
+[查看私有中继部署协议 →](https://amesh.dev/relay.md)
+
+</td>
+<td width="52%">
+  <img src="public/assets/art/card-automesh.webp" alt="零配置局域网 mDNS 自动发现、Tailscale 组网与端到端加密双路无感漫游" width="100%" />
+</td>
+</tr>
+</table>
+
+---
+
+## Agent 优先上手（无需手敲配置）
+
+不用翻十几页文档手写 Bot Prompt 或折腾 Cloudflare 配置。直接把下面任意机器可读协议交给 **Antigravity**、**Claude Code** 或 **Codex** 即可：
+
+| 目标 | 发给你的 AI Agent | 自动完成的事 |
+| :--- | :--- | :--- |
+| **把已有项目迁入 A.ME** | **[`https://amesh.dev/migrate.md`](https://amesh.dev/migrate.md)** | 先只读体检仓库（`AGENTS.md`、测试发布脚本、Issue），输出轻量 / 标准 / 全自治团队方案等你拍板，确认后一键创建常驻 Bot、A2A 路由与 Cron。 |
+| **2 分钟搭好私有 Cloudflare 中继** | **[`https://amesh.dev/relay.md`](https://amesh.dev/relay.md)** | 体检 `wrangler`、在你的 Cloudflare 免费套餐部署锁定 `cluster_id` 的 SQLite DO 中继（支持免费 `*.workers.dev` 或自有域名）、双端点探针验收，**零 OAuth 配置**直接连手机端 2.0。 |
+| **全站协议索引** | **[`https://amesh.dev/llms.txt`](https://amesh.dev/llms.txt)** | 面向 Agent 的标准能力、安装脚本与发布源目录。 |
+
+---
+
+## 更多开箱即用能力
+
+- **7 天只读工作流与组织诊断**：基于真实 GitHub 交付、返工率、A2A 瓶颈与提示词膨胀做减法式诊断——团队健康时不硬凑建议，发现真实瓶颈时支持一键落地修复。
+- **成员空间隔离 · Bot 可见性随时可切**：随时在「私有」与「内网可见」之间切换单个 Bot；成员空间彼此隔离，公共 Bot 照常跨机 A2A 协作。
+- **原生电脑操控 & 无头网页验收浏览器**：内置 `cua-driver` MCP（后台操控桌面应用与隔离 Chromium，不抢鼠标焦点）+ 可选无头 **Playwright `browser` MCP**（`--browser`），在 macOS 与无头 Linux 上均支持 DOM/悬停实测、捕获 Console 报错、抓包与截屏验收。
+- **旁路只读聊天（Side Chat）**：Agent 正在跑重任务时随时只读询问进度或查记忆文件，不打断当前轮次。
+- **普通成员自助绑手机**：不再需要管理员逐个发码——任意成员在桌面端点「手机端」登录后即可自助生成 5 分钟一次性 E2EE 配对二维码。
+- **热记忆瘦身护栏**：每个常驻 Bot 维护精简的 `SOUL.md` + `memory/`（严控 ≤ 16 KB），已关单记录定期自动归档，防止上下文膨胀降智。
+
+---
+
+## 支持引擎
+
+直接复用本机已有 CLI 订阅——无需中转 Key，零 Token 加价。
+
+<p>
+  <kbd>Antigravity（Gemini / Claude / GPT）</kbd> &nbsp;
+  <kbd>OpenAI Codex CLI</kbd> &nbsp;
+  <kbd>Claude Code</kbd>
+</p>
+
+---
+
+## 安装与部署
+
+### 桌面端 — macOS（Apple Silicon &amp; Intel）
+
+- 从 **[amesh.dev](https://amesh.dev)** 或 **[GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest)** 下载安装包
+- 首次启动自动拉起本机节点、同步 `mesh` CLI 并自动安装 `$agentmesh` Skill。
+
+### 无头算力节点 — Linux &amp; macOS
+
+一行安装（自动携带并做 SHA-256 校验的 `mesh` 与 `cua-driver`）：
+
+```bash
+curl -fsSL https://amesh.dev/install.sh | sh
+```
+
+启动常驻节点（按需启用电脑操控与无头 Playwright 网页验收）：
+
+```bash
+mesh node \
+  --control ws://<host>:7878/ws/node \
+  --token <join-token> \
+  --name "gpu-box" \
+  --computer-use \
+  --browser
+```
+
+### 私有零 VPN 中继（Cloudflare 免费套餐即可）
+
+```bash
+mesh relay deploy --cluster-id <c-32hex>
+```
+
+或在 **A.ME 桌面端 → 集群工作台 → 连接与权限 → 异地远程连接** 点击 **「复制给 Agent 部署」**，一键让 Agent 按 [`/relay.md`](https://amesh.dev/relay.md) 自动部署并验通。
+
+---
+
+## 官网与更新源
+
+本仓库托管 A.ME 官网（`amesh.dev`）、Agent 机器可读协议（`/migrate.md`、`/relay.md`、`/llms.txt`）、Cloudflare 边缘更新代理与发行包：
+
+- 官网与快速上手：**[https://amesh.dev](https://amesh.dev)** · **[https://amesh.dev/guide](https://amesh.dev/guide)**
+- 稳定版清单：`https://amesh.dev/updates/latest.json`
+- 测试版清单：`https://amesh.dev/updates/latest-beta.json`
+- 版本历史：`https://amesh.dev/updates/releases.json`
+- 边缘下载代理：`https://amesh.dev/updates/download/<tag>/<filename>`
+- 问题反馈与建议：**[GitHub Issues](https://github.com/wp3xpp/A.ME/issues)**
