@@ -17,8 +17,13 @@
       heroCta: "Download for macOS",
       heroTrust: "Local-first · BYO subscriptions · Zero-VPN E2EE",
       heroScroll: "A look inside",
+      heroWatchFilm: "▶ Watch 68s film",
       heroMigrateLink: "Migrate existing repo →",
       heroGithub: "★ Star on GitHub ↗",
+      filmEyebrow: "LAUNCH FILM · 68S",
+      filmTitle: "The Night Shift. <em>24/7 agent orchestration.</em>",
+      filmChromeTitle: "A.ME · The Night Shift (18:28 → 08:00 AM)",
+      filmBadge: "24/7 Multi-Machine Orchestration",
       stageTitle: "One live graph. <em>Desk to pocket.</em>",
       stageTab0: "Neural Graph",
       stageTab1: "Mobile 2.0",
@@ -209,8 +214,13 @@
       heroCta: "下载 macOS 版",
       heroTrust: "本地优先 · 复用已有订阅 · 零 VPN 端到端加密",
       heroScroll: "一探究竟",
+      heroWatchFilm: "▶ 观看 68 秒发布片",
       heroMigrateLink: "已有项目迁移指南 →",
       heroGithub: "★ 给项目点 Star ↗",
+      filmEyebrow: "品牌发布片 · 68 秒",
+      filmTitle: "《夜行算力》<em>7×24 小时多机编排。</em>",
+      filmChromeTitle: "A.ME · 夜行算力（18:28 → 08:00 AM）",
+      filmBadge: "多机 Agent 编排 · 7×24 自主运行",
       stageTitle: "一张星图，<em>双端同频。</em>",
       stageTab0: "神经星图",
       stageTab1: "手机端 2.0",
@@ -761,6 +771,34 @@ Export with \`--export-only\`, preserve \`new_sqlite_classes: ["ClusterRelayDO"]
     }
   }
 
+  function syncLaunchFilm(filmLang, forceReload = false) {
+    const video = document.getElementById("launch-film-video");
+    document.querySelectorAll("[data-film-lang]").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-film-lang") === filmLang);
+    });
+    if (!video) return;
+    const targetSrc = filmLang === "zh" ? "/assets/video/night-shift-zh.mp4" : "/assets/video/night-shift-en.mp4";
+    const srcEl = video.querySelector("source");
+    const curSrc = srcEl ? srcEl.getAttribute("src") : video.getAttribute("src");
+    if (curSrc !== targetSrc || forceReload) {
+      const wasPlaying = !video.paused && !video.ended;
+      const curTime = video.currentTime || 0;
+      if (srcEl) srcEl.setAttribute("src", targetSrc);
+      else video.setAttribute("src", targetSrc);
+      video.load();
+      if (wasPlaying) {
+        video.addEventListener("loadedmetadata", () => {
+          try { video.currentTime = Math.min(curTime, Math.max(0, video.duration - 0.5)); } catch {}
+          video.play().catch(() => {});
+        }, { once: true });
+      }
+    }
+  }
+
+  document.querySelectorAll("[data-film-lang]").forEach(btn => {
+    btn.addEventListener("click", () => syncLaunchFilm(btn.getAttribute("data-film-lang") || "en"));
+  });
+
   function applyLang(next) {
     lang = next;
     document.documentElement.lang = next === "zh" ? "zh-CN" : "en";
@@ -779,6 +817,7 @@ Export with \`--export-only\`, preserve \`new_sqlite_classes: ["ClusterRelayDO"]
     document.querySelectorAll("[data-audit-apply].is-done").forEach(el => {
       el.textContent = t.waBtnDone;
     });
+    syncLaunchFilm(next);
     renderTrace(activeNodeId);
     renderRoam(roamMode);
     renderPhoneApproval();

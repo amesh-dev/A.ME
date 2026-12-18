@@ -31,12 +31,16 @@
 </h3>
 
 <p align="center">
-  <img src="public/assets/art/showcase-swarm.webp" alt="A.ME Neural Swarm Graph coordinating parallel AI coding agents across Mac mini, MacBook, and Linux in isolated Git worktrees" width="960" />
+  <a href="https://amesh.dev/#film">
+    <img src="public/assets/art/ame-night-shift.gif" alt="A.ME Launch Film — The Night Shift: 24/7 multi-machine agent orchestration, 1-click lid-closed handoff, zero-VPN E2EE mobile control, and 80s autonomous incident rollback" width="840" />
+  </a>
+  <br />
+  <sub><a href="https://amesh.dev/#film"><strong>▶ Watch the 68s Launch Film with sound (EN / 中文) on amesh.dev/#film →</strong></a></sub>
 </p>
 
 > [!TIP]
 > **Stop hitting single-machine 5-hour rate limits while your Mac mini or Linux box sits idle.**
-> A.ME turns every machine you own into one quota-aware agent swarm — and lets you inspect graphs, send encrypted voice commands, and tap-approve blockers from your phone on 5G with **zero VPN**.
+> A.ME turns every machine you own into one **24/7 orchestrated agent mesh** — hand off live sessions when you close your lid, send free locally-transcribed voice commands over 5G with **zero VPN**, and let resident watchdogs roll back 2:14 AM production incidents in 80s while you sleep.
 
 ---
 
@@ -70,6 +74,10 @@ flowchart LR
   CP <== "X25519 + Ed25519 E2EE" ==> CF["BYO Cloudflare Durable Objects<br/>(Your Free Plan · Opaque Ciphertext Only)"]
   CF <== "Zero-VPN 5G / Wi-Fi" ==> M["Mobile 2.0 PWA<br/>Live Graph · Encrypted Voice · 1-Tap Approve"]
 ```
+
+<p align="center">
+  <img src="public/assets/art/showcase-swarm.webp" alt="A.ME Neural Swarm Graph coordinating parallel AI coding agents across Mac mini, MacBook, and Linux in isolated Git worktrees" width="920" />
+</p>
 
 ---
 

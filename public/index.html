@@ -18,7 +18,7 @@
   <meta name="twitter:title" content="A.ME — Orchestrate Everything. Command Anywhere." />
   <meta name="twitter:description" content="Unite Claude Code, Codex &amp; Antigravity across MacBook, Mac mini &amp; Linux — zero API markup, zero-VPN E2EE mobile control." />
   <meta name="twitter:image" content="https://amesh.dev/assets/art/social-preview.png" />
-  <link rel="stylesheet" href="/styles.css?v=13" />
+  <link rel="stylesheet" href="/styles.css?v=14" />
 </head>
 <body>
   <header class="navigation">
@@ -42,7 +42,7 @@
           <span class="gh-star-count mono" data-gh-stars hidden></span>
         </a>
         <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">中文</button>
-        <a id="nav-download-btn" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill btn-pill-sm">
+        <a id="nav-download-btn" href="/updates/download/v1.1.0/A.ME-1.1.0-arm64.dmg" class="btn-pill btn-pill-sm">
           <span data-i18n="navDownload">Download</span>
           <span class="btn-arrow" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -70,7 +70,7 @@
           Unite Antigravity, Codex &amp; Claude Code across your machines — live from desktop to pocket.
         </p>
         <div class="cta-ring">
-          <a id="primary-download-btn" href="/updates/download/v1.0.0/A.ME-1.0.0-arm64.dmg" class="btn-pill">
+          <a id="primary-download-btn" href="/updates/download/v1.1.0/A.ME-1.1.0-arm64.dmg" class="btn-pill">
             <span id="hero-cta-label" data-i18n="heroCta">Download for macOS</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -81,6 +81,10 @@
           Local-first · BYO subscriptions · Zero-VPN E2EE
         </p>
         <div class="hero-meta-links">
+          <a href="#film" class="hero-scroll">
+            <span data-i18n="heroWatchFilm">▶ Watch 68s film</span>
+          </a>
+          <span class="meta-sep" aria-hidden="true">·</span>
           <a href="#preview" class="hero-scroll">
             <span data-i18n="heroScroll">A look inside</span>
             <span aria-hidden="true">↓</span>
@@ -93,6 +97,43 @@
           <a href="https://github.com/amesh-dev/A.ME" target="_blank" rel="noopener" class="hero-scroll">
             <span data-i18n="heroGithub">★ Star on GitHub ↗</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 Launch Film Showcase (#film) -->
+    <section id="film" class="section-band">
+      <div class="frame stage-section film-section reveal">
+        <div class="stage-head">
+          <div>
+            <span class="eyebrow" data-i18n="filmEyebrow">LAUNCH FILM · 68S</span>
+            <h2 class="editorial" data-i18n-html="filmTitle">
+              The Night Shift. <em>24/7 agent orchestration.</em>
+            </h2>
+          </div>
+          <div class="tab-pills" role="tablist" aria-label="Launch film audio language">
+            <button type="button" class="tab-pill active" data-film-lang="en">English</button>
+            <button type="button" class="tab-pill" data-film-lang="zh">中文版</button>
+          </div>
+        </div>
+
+        <div class="stage-window film-window">
+          <div class="stage-chrome mono">
+            <div class="stage-chrome-left">
+              <span class="win-dot is-rose" aria-hidden="true"></span>
+              <span class="win-dot is-amber" aria-hidden="true"></span>
+              <span class="win-dot is-green" aria-hidden="true"></span>
+              <span class="chrome-title" data-i18n="filmChromeTitle">A.ME · The Night Shift (18:28 → 08:00 AM)</span>
+            </div>
+            <div class="stage-chrome-right">
+              <span class="chrome-pill" data-i18n="filmBadge">24/7 Multi-Machine Orchestration</span>
+            </div>
+          </div>
+          <div class="film-player-wrap">
+            <video id="launch-film-video" class="film-video" controls playsinline preload="metadata" poster="/assets/video/night-shift-poster.jpg">
+              <source src="/assets/video/night-shift-en.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
       </div>
     </section>
@@ -633,6 +674,6 @@
     </div>
   </footer>
 
-  <script src="/app.js?v=15"></script>
+  <script src="/app.js?v=16"></script>
 </body>
 </html>

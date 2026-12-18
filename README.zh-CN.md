@@ -31,12 +31,16 @@
 </h3>
 
 <p align="center">
-  <img src="public/assets/art/showcase-swarm.webp" alt="A.ME 活体神经星图，在 Mac mini、MacBook 与 Linux 隔离 Git worktree 中并行编排 AI 编程 Agent" width="960" />
+  <a href="https://amesh.dev/#film">
+    <img src="public/assets/art/ame-night-shift.gif" alt="A.ME 品牌发布片《夜行算力》：多机 Agent 编排 7×24 小时干活、合盖一键交班、地铁 5G 零 VPN 语音指挥、凌晨 2:14 突发事故 80 秒自动回滚" width="840" />
+  </a>
+  <br />
+  <sub><a href="https://amesh.dev/#film"><strong>▶ 点击前往 amesh.dev/#film 观看完整 68 秒有声发布片（中文 / EN）→</strong></a></sub>
 </p>
 
 > [!TIP]
 > **告别单机 5 小时限流、旁边 Mac mini 却在吃灰。**
-> A.ME 把你手头所有机器织成一个额度感知的 Agent 算力群——出门坐地铁也能不装 VPN、经端到端加密手机端随时看星图、语音派活、一键批准阻塞单。
+> A.ME 把你手头所有机器织成一张**多机 Agent 编排网，让 Agent 团队 7×24 小时替你干活**——下班合盖一键无损交班、地铁 5G 零 VPN 加密语音派活（本地免费转写）、凌晨 2:14 线上突发事故 80 秒自主回滚，醒来只看一条全绿战报。
 
 ---
 
@@ -70,6 +74,10 @@ flowchart LR
   CP <== "X25519 + Ed25519 端到端加密" ==> CF["自有 Cloudflare Durable Objects<br/>（你的免费套餐 · 中继仅见密文）"]
   CF <== "零 VPN · 5G / 家庭 Wi-Fi" ==> M["手机端 2.0 PWA<br/>实时星图 · 加密语音派活 · 一键审批"]
 ```
+
+<p align="center">
+  <img src="public/assets/art/showcase-swarm.webp" alt="A.ME 活体神经星图，在 Mac mini、MacBook 与 Linux 隔离 Git worktree 中并行编排 AI 编程 Agent" width="920" />
+</p>
 
 ---
 
