@@ -164,6 +164,7 @@ Don't configure bot teams or Cloudflare workers by hand. A.ME publishes machine-
 
 ## Also in the Box
 
+- **Universal Free Local Voice STT (`v1.1.0`)**: Built-in 1-click local **SenseVoice / Whisper** speech-to-text transcribes encrypted 16kHz WAV voice prompts from Mobile 2.0 directly on your host — **$0 cloud speech API cost**.
 - **7-Day Read-Only Project Workflow Audit**: Analyzes real GitHub PR velocity, rework loops, A2A bottlenecks, and prompt bloat — prefers minimal invariants and applies 1-click org improvements only when evidence justifies it.
 - **Per-Bot Visibility &amp; Member Isolation**: Switch any bot between `Private` and `LAN Visible` anytime; teammates get isolated workspaces and per-member Git/`gh` bindings while shared bots collaborate natively over A2A.
 - **Built-in Browser &amp; Computer Control**: Ships bundled `cua-driver` MCP (background desktop &amp; isolated Chromium CDP without stealing cursor focus) plus optional headless **Playwright `browser` MCP** (`--browser`) for DOM/hover checks, console errors, network capture, and screenshots on macOS and headless Linux.
