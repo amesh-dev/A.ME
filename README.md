@@ -1,22 +1,23 @@
 <h1 align="center">
-  <a href="https://amesh.dev"><img src="public/assets/logo.png" alt="A.ME" width="56" valign="middle" /></a>&nbsp; A.ME
+  <a href="https://amesh.dev"><img src="public/assets/logo.png" alt="A.ME" width="56" valign="middle" /></a>&nbsp; A.ME (AgentMesh)
 </h1>
 
 <p align="center">
-  <a href="https://github.com/wp3xpp/A.ME"><img src="https://img.shields.io/github/stars/wp3xpp/A.ME?style=flat&amp;label=%E2%98%85&amp;color=F43F5E" alt="GitHub stars" /></a>
+  <a href="https://github.com/wp3xpp/A.ME/stargazers"><img src="https://img.shields.io/github/stars/wp3xpp/A.ME?style=flat&amp;label=%E2%98%85%20Stars&amp;color=F43F5E" alt="GitHub stars" /></a>
   <a href="https://github.com/wp3xpp/A.ME/releases"><img src="https://img.shields.io/github/v/release/wp3xpp/A.ME?style=flat&amp;color=6366F1" alt="Latest release" /></a>
   <a href="https://amesh.dev"><img src="https://img.shields.io/badge/website-amesh.dev-111827?style=flat" alt="Website: amesh.dev" /></a>
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-10B981?style=flat" alt="Supported platforms: macOS, Linux, Windows" />
+  <img src="https://img.shields.io/badge/local--first-free%20%C2%B7%200%25%20markup-10B981?style=flat" alt="Local-first, free, zero API markup" />
+  <img src="https://img.shields.io/badge/Mobile%202.0-X25519%20E2EE-818CF8?style=flat" alt="Mobile 2.0 X25519 E2EE" />
 </p>
 
 <p align="center">
-  <sub><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></sub>
+  <sub><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="SECURITY.md">Security &amp; Privacy</a> · <a href="FAQ.md">FAQ</a> · <a href="https://github.com/wp3xpp/A.ME/discussions">Discussions</a></sub>
 </p>
 
 <h2 align="center">Orchestrate across machines. Command from anywhere.</h2>
 
 <p align="center">
-  Local-first AI coding agent control plane uniting <strong>Antigravity</strong>, <strong>Codex</strong>, and <strong>Claude Code</strong> across your MacBook, Mac mini, Linux servers, and end-to-end encrypted <strong>Mobile 2.0</strong> — reusing your existing subscriptions with zero API markup and zero VPN.
+  Local-first <strong>multi-machine AI coding agent control plane</strong> uniting <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, and <strong>Antigravity</strong> across your MacBook, always-on Mac mini, Linux servers, and zero-VPN <strong>E2EE Mobile 2.0</strong> — pooling your existing subscriptions with <strong>zero API markup</strong>.
 </p>
 
 <h3 align="center">
@@ -25,11 +26,50 @@
   <a href="https://amesh.dev/guide"><ins>Quickstart &amp; Migration →</ins></a>
   &nbsp;·&nbsp;
   <a href="https://amesh.dev/changelog"><ins>Changelog</ins></a>
+  &nbsp;·&nbsp;
+  <a href="FAQ.md"><ins>FAQ</ins></a>
 </h3>
 
 <p align="center">
   <img src="public/assets/art/showcase-swarm.webp" alt="A.ME Neural Swarm Graph coordinating parallel AI coding agents across Mac mini, MacBook, and Linux in isolated Git worktrees" width="960" />
 </p>
+
+> [!TIP]
+> **Stop hitting single-machine 5-hour rate limits while your Mac mini or Linux box sits idle.**
+> A.ME turns every machine you own into one quota-aware agent swarm — and lets you inspect graphs, send encrypted voice commands, and tap-approve blockers from your phone on 5G with **zero VPN**.
+
+---
+
+## How A.ME Compares
+
+Single-machine worktree wrappers solve parallel tabs on one laptop. A.ME is built for what happens next: **cross-machine compute pooling, 24/7 resident bots, and zero-VPN mobile command**.
+
+| Capability | Single-Machine Wrappers<br/><sub>(tmux / worktree tabs)</sub> | Cloud Agent Platforms<br/><sub>(hosted sandboxes)</sub> | **A.ME (AgentMesh)** |
+| :--- | :---: | :---: | :---: |
+| **Multi-machine cluster** (MacBook + Mac mini + Linux) | ❌ Single host | ⚠️ Cloud-only | ✅ **Native multi-node mesh** |
+| **Reuse existing CLI subscriptions** (`0%` API markup) | ✅ | ❌ Token / seat markup | ✅ **Claude Code + Codex + Antigravity** |
+| **Quota-aware &amp; model-tier routing across hosts** | ❌ | ❌ | ✅ **Live headroom + fast/standard/hard tiers** |
+| **Zero-VPN Mobile 2.0** (graph, voice, 1-tap approve) | ❌ | ⚠️ Cloud plaintext | ✅ **BYO Cloudflare Free DO + X25519 E2EE** |
+| **24/7 resident bots &amp; detached sidecar** | ❌ Stops on app close | ⚠️ Metered | ✅ **Cron + `SOUL.md` hot memory + 1-click handoff** |
+| **Agent-first zero-config onboarding** | ❌ Manual setup | ⚠️ Web forms | ✅ **Hand `/migrate.md` or `/relay.md` to your agent** |
+| **Local-first code privacy** (repos never leave your LAN) | ✅ | ❌ Code uploaded | ✅ **100% local repos · E2EE remote frames** |
+
+---
+
+## Architecture at a Glance
+
+```mermaid
+flowchart LR
+  subgraph LAN["Your Local Network (Millisecond Direct · mDNS Auto-Heal)"]
+    D["A.ME Desktop (macOS)<br/>Neural Swarm · Side Chat · Audit"] <--> CP["Control Plane (Rust / Axum / SQLite)<br/>Quota Scheduler · A2A Bus · Cron"]
+    CP <--> N1["Mac mini (Always-On Node)<br/>Antigravity · Codex · 24/7 Bots"]
+    CP <--> N2["MacBook Pro (Detached Node)<br/>Isolated Git Worktrees · 1-Click Handoff"]
+    CP <--> N3["Linux Host (Headless Node)<br/>Claude Code · cua-driver · Playwright QA"]
+  end
+
+  CP <== "X25519 + Ed25519 E2EE" ==> CF["BYO Cloudflare Durable Objects<br/>(Your Free Plan · Opaque Ciphertext Only)"]
+  CF <== "Zero-VPN 5G / Wi-Fi" ==> M["Mobile 2.0 PWA<br/>Live Graph · Encrypted Voice · 1-Tap Approve"]
+```
 
 ---
 
@@ -112,7 +152,7 @@ Direct millisecond LAN routing at the office with automatic mDNS IP self-healing
 
 ## Agent-First Onboarding (Zero Manual Wiring)
 
-Don't configure teams or Cloudflare workers by hand. A.ME publishes machine-readable protocols you can hand straight to **Antigravity**, **Claude Code**, or **Codex**:
+Don't configure bot teams or Cloudflare workers by hand. A.ME publishes machine-readable protocols you can paste straight into **Claude Code**, **Codex**, or **Antigravity**:
 
 | Goal | Hand this URL to your AI Agent | What it does |
 | :--- | :--- | :--- |
@@ -125,8 +165,8 @@ Don't configure teams or Cloudflare workers by hand. A.ME publishes machine-read
 ## Also in the Box
 
 - **7-Day Read-Only Project Workflow Audit**: Analyzes real GitHub PR velocity, rework loops, A2A bottlenecks, and prompt bloat — prefers minimal invariants and applies 1-click org improvements only when evidence justifies it.
-- **Per-Bot Visibility &amp; Member Isolation**: Switch any bot between `Private` and `LAN Visible` anytime; teammates get isolated workspaces while shared bots collaborate natively over A2A.
-- **Built-in Browser &amp; Computer Control**: Ships bundled `cua-driver` MCP (background desktop &amp; isolated Chromium CDP without stealing cursor focus) plus optional headless **Playwright `browser` MCP** (`--browser`) for DOM/hover checks, console errors, network capture, and screenshots on both macOS and headless Linux.
+- **Per-Bot Visibility &amp; Member Isolation**: Switch any bot between `Private` and `LAN Visible` anytime; teammates get isolated workspaces and per-member Git/`gh` bindings while shared bots collaborate natively over A2A.
+- **Built-in Browser &amp; Computer Control**: Ships bundled `cua-driver` MCP (background desktop &amp; isolated Chromium CDP without stealing cursor focus) plus optional headless **Playwright `browser` MCP** (`--browser`) for DOM/hover checks, console errors, network capture, and screenshots on macOS and headless Linux.
 - **Side Chat (Non-Blocking Progress Check)**: Ask a running agent about its live progress or inspect its memory files without interrupting its active turn.
 - **Self-Service Mobile 2.0 Pairing**: Both admins and regular members sign in directly in Desktop and generate their own single-use 5-minute E2EE QR codes — no admin hand-holding.
 - **Hot-Memory Hygiene**: Structured `SOUL.md` + `memory/` rotation keeps resident bots lean (`<= 16 KB`) and automatically archives closed tickets.
@@ -138,23 +178,35 @@ Don't configure teams or Cloudflare workers by hand. A.ME publishes machine-read
 Reuses your existing local CLI subscriptions — no proxy keys, no token markup.
 
 <p>
-  <kbd>Antigravity (Gemini / Claude / GPT)</kbd> &nbsp;
+  <kbd>Claude Code</kbd> &nbsp;
   <kbd>OpenAI Codex CLI</kbd> &nbsp;
-  <kbd>Claude Code</kbd>
+  <kbd>Antigravity (Gemini / Claude / GPT)</kbd>
 </p>
 
 ---
 
-## Install
+## Install &amp; Platform Matrix
 
-### Desktop — macOS (Apple Silicon &amp; Intel)
+| Platform | Target | Status | How to Install |
+| :--- | :--- | :---: | :--- |
+| **macOS Desktop** | Apple Silicon (`arm64`) | ✅ Available | [Download `.dmg`](https://amesh.dev) / [GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest) |
+| **macOS Headless CLI** | Apple Silicon (`arm64`) | ✅ Available | `curl -fsSL https://amesh.dev/install.sh \| sh` |
+| **Mobile 2.0** | iOS &amp; Android (E2EE PWA) | ✅ Available | Scan QR code in A.ME Desktop (Zero VPN) |
+| **Linux / Intel Mac / Windows** | `linux-x64`, `linux-arm64`, `darwin-x64`, `win32-x64` | 🚧 CI Rollout | Automated multi-platform CI builds rolling out in `v1.0.x` |
 
-- Download from **[amesh.dev](https://amesh.dev)** or **[GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest)**
-- First launch auto-bootstraps your local node, syncs the `mesh` CLI, and installs the `$agentmesh` skill.
+### 1. Desktop — macOS (Apple Silicon)
 
-### Headless Compute Node — Linux &amp; macOS
+1. Download **`A.ME-*-arm64.dmg`** from **[amesh.dev](https://amesh.dev)** or **[GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest)**.
+2. Drag `A.ME.app` into `/Applications`.
+3. If macOS Gatekeeper flags the unsigned preview build on first launch, run:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/A.ME.app
+   ```
+4. First launch automatically starts your local detached node, syncs the `mesh` CLI, and installs the `$agentmesh` skill.
 
-One-line installer (automatically installs `mesh` + SHA-256 verified `cua-driver`):
+### 2. Headless Compute Node
+
+One-line installer (downloads `mesh` + SHA-256 verified `cua-driver`):
 
 ```bash
 curl -fsSL https://amesh.dev/install.sh | sh
@@ -166,12 +218,12 @@ Start a headless node with optional computer-use &amp; isolated headless Playwri
 mesh node \
   --control ws://<host>:7878/ws/node \
   --token <join-token> \
-  --name "gpu-box" \
+  --name "worker-01" \
   --computer-use \
   --browser
 ```
 
-### Private Zero-VPN Relay (Cloudflare Free Plan)
+### 3. Private Zero-VPN Relay (Cloudflare Free Plan)
 
 ```bash
 mesh relay deploy --cluster-id <c-32hex>
@@ -181,13 +233,31 @@ Or click **"Copy for Agent"** inside **A.ME Desktop → Cluster Hub → Access &
 
 ---
 
-## Update &amp; Release Endpoints
+## Security &amp; Privacy Guarantee
 
-This repository hosts the official website (`amesh.dev`), agent protocols (`/migrate.md`, `/relay.md`, `/llms.txt`), Cloudflare edge update proxy, and signed release downloads:
+- **100% Local Repos &amp; Credentials**: Code never leaves your machines; A.ME executes your locally authenticated `claude`, `codex`, and `antigravity` CLIs directly with zero proxy and zero token markup.
+- **End-to-End Encrypted Remote Control**: Mobile 2.0 traffic uses **X25519 + Ed25519 E2EE** over your own Cloudflare Durable Objects worker (inspectable via `mesh relay export` before deploy).
+- **Verifiable Releases**: Every release publishes SHA-256 checksums in [`latest.json`](https://amesh.dev/updates/latest.json).
+
+Read the full architecture &amp; threat model in **[`SECURITY.md`](SECURITY.md)** and common answers in **[`FAQ.md`](FAQ.md)**.
+
+---
+
+## Community, Roadmap &amp; Updates
 
 - Website &amp; Quickstart: **[https://amesh.dev](https://amesh.dev)** · **[https://amesh.dev/guide](https://amesh.dev/guide)**
-- Stable manifest: `https://amesh.dev/updates/latest.json`
-- Beta manifest: `https://amesh.dev/updates/latest-beta.json`
-- Release history: `https://amesh.dev/updates/releases.json`
-- Edge download proxy: `https://amesh.dev/updates/download/<tag>/<filename>`
-- Issues &amp; feedback: **[GitHub Issues](https://github.com/wp3xpp/A.ME/issues)**
+- Release Feeds: [`latest.json`](https://amesh.dev/updates/latest.json) · [`releases.json`](https://amesh.dev/updates/releases.json)
+- Questions &amp; Setup Showcases: **[GitHub Discussions](https://github.com/wp3xpp/A.ME/discussions)**
+- Bug Reports &amp; Feature Requests: **[GitHub Issues](https://github.com/wp3xpp/A.ME/issues)**
+
+If A.ME helps you break free from single-machine rate limits, **please give this repository a ⭐ Star** — it directly helps us prioritize Linux/Windows builds, Apple notarization, and new engine adapters!
+
+<p align="center">
+  <a href="https://star-history.com/#wp3xpp/A.ME&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" width="680" />
+    </picture>
+  </a>
+</p>

@@ -1,22 +1,23 @@
 <h1 align="center">
-  <a href="https://amesh.dev"><img src="public/assets/logo.png" alt="A.ME" width="56" valign="middle" /></a>&nbsp; A.ME
+  <a href="https://amesh.dev"><img src="public/assets/logo.png" alt="A.ME" width="56" valign="middle" /></a>&nbsp; A.ME (AgentMesh)
 </h1>
 
 <p align="center">
-  <a href="https://github.com/wp3xpp/A.ME"><img src="https://img.shields.io/github/stars/wp3xpp/A.ME?style=flat&amp;label=%E2%98%85&amp;color=F43F5E" alt="GitHub stars" /></a>
+  <a href="https://github.com/wp3xpp/A.ME/stargazers"><img src="https://img.shields.io/github/stars/wp3xpp/A.ME?style=flat&amp;label=%E2%98%85%20Stars&amp;color=F43F5E" alt="GitHub stars" /></a>
   <a href="https://github.com/wp3xpp/A.ME/releases"><img src="https://img.shields.io/github/v/release/wp3xpp/A.ME?style=flat&amp;color=6366F1" alt="Latest release" /></a>
   <a href="https://amesh.dev"><img src="https://img.shields.io/badge/website-amesh.dev-111827?style=flat" alt="Website: amesh.dev" /></a>
-  <img src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-10B981?style=flat" alt="Supported platforms: macOS, Linux, Windows" />
+  <img src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88-%E5%85%8D%E8%B4%B9%20%C2%B7%20%E9%9B%B6API%E5%8A%A0%E4%BB%B7-10B981?style=flat" alt="本地优先、免费、零 API 加价" />
+  <img src="https://img.shields.io/badge/%E6%89%8B%E6%9C%BA%E7%AB%AF%202.0-X25519%20E2EE-818CF8?style=flat" alt="手机端 2.0 X25519 端到端加密" />
 </p>
 
 <p align="center">
-  <sub><a href="README.md">English</a> · <strong>简体中文</strong></sub>
+  <sub><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="SECURITY.md">安全与隐私说明</a> · <a href="FAQ.md">常见问题 FAQ</a> · <a href="https://github.com/wp3xpp/A.ME/discussions">讨论区 Discussions</a></sub>
 </p>
 
 <h2 align="center">多机编排。随身掌控。</h2>
 
 <p align="center">
-  本地优先的跨机 AI 编程 Agent 控制面——把 MacBook、Mac mini、Linux 服务器上的 <strong>Antigravity</strong>、<strong>Codex</strong> 与 <strong>Claude Code</strong> 织成一张算力网，搭配端到端加密 <strong>手机端 2.0</strong>，复用已有订阅，零 API 加价、零 VPN。
+  本地优先的<strong>跨机 AI 编程 Agent 控制面</strong>——把 MacBook、常驻 Mac mini、Linux 服务器上的 <strong>Claude Code</strong>、<strong>OpenAI Codex</strong> 与 <strong>Antigravity</strong> 织成一张算力网，搭配<strong>零 VPN 端到端加密手机端 2.0</strong>，复用已有订阅，<strong>零 API 加价</strong>。
 </p>
 
 <h3 align="center">
@@ -25,11 +26,50 @@
   <a href="https://amesh.dev/guide"><ins>快速上手与迁移指南 →</ins></a>
   &nbsp;·&nbsp;
   <a href="https://amesh.dev/changelog"><ins>更新日志</ins></a>
+  &nbsp;·&nbsp;
+  <a href="FAQ.md"><ins>常见问题</ins></a>
 </h3>
 
 <p align="center">
   <img src="public/assets/art/showcase-swarm.webp" alt="A.ME 活体神经星图，在 Mac mini、MacBook 与 Linux 隔离 Git worktree 中并行编排 AI 编程 Agent" width="960" />
 </p>
+
+> [!TIP]
+> **告别单机 5 小时限流、旁边 Mac mini 却在吃灰。**
+> A.ME 把你手头所有机器织成一个额度感知的 Agent 算力群——出门坐地铁也能不装 VPN、经端到端加密手机端随时看星图、语音派活、一键批准阻塞单。
+
+---
+
+## 与现有工具的核心差异
+
+单机 Worktree / Tmux 工具解决了“在一台电脑上多开标签页”的问题；A.ME 解决的是重度多 Agent 工程的下一步瓶颈：**跨机算力池化、7×24 常驻 Bot 团队与零 VPN 手机端操控**。
+
+| 能力维度 | 单机多开工具<br/><sub>(tmux / worktree 壳)</sub> | 云端托管 Agent 平台<br/><sub>(云端沙箱)</sub> | **A.ME (AgentMesh)** |
+| :--- | :---: | :---: | :---: |
+| **多机联合作战**（MacBook + Mac mini + Linux） | ❌ 仅限单机 | ⚠️ 仅云端 | ✅ **原生多机控制面 + 自动发现** |
+| **复用已有 CLI 订阅**（`0%` API 加价） | ✅ | ❌ Token / 席位加价 | ✅ **Claude Code + Codex + Antigravity 统一纳管** |
+| **跨机实时额度感知 + 任务难度模型分层** | ❌ | ❌ | ✅ **实时监测余量 + fast/standard/hard 动态路由** |
+| **零 VPN 手机端 2.0**（星图 / 语音 / 一键审批） | ❌ | ⚠️ 云端明文 | ✅ **自有 Cloudflare 免费 DO 中继 + X25519 E2EE** |
+| **7×24 常驻 Bot 与脱离式底座** | ❌ 关窗口即中断 | ⚠️ 按量计费 | ✅ **Cron + `SOUL.md` 热记忆 + 下班一键交班** |
+| **Agent 优先零手配上手** | ❌ 手写配置 | ⚠️ 网页表单 | ✅ **把 `/migrate.md` 或 `/relay.md` 直接丢给 Agent** |
+| **本地优先代码隐私**（代码不出内网） | ✅ | ❌ 上传源码 | ✅ **100% 本地仓库 · 异地全程 E2EE 密文** |
+
+---
+
+## 系统架构一览
+
+```mermaid
+flowchart LR
+  subgraph LAN["本地局域网（毫秒直连 · mDNS IP 自愈）"]
+    D["A.ME 桌面端 (macOS)<br/>活体神经星图 · 旁路聊天 · 组织审计"] <--> CP["Control Plane (Rust / Axum / SQLite)<br/>额度调度器 · A2A 总线 · Cron 引擎"]
+    CP <--> N1["Mac mini（7×24 常驻节点）<br/>Antigravity · Codex · 常驻 Bot 团队"]
+    CP <--> N2["MacBook Pro（脱离式本机节点）<br/>隔离 Git Worktree · 一键交班"]
+    CP <--> N3["Linux 算力机（无头节点）<br/>Claude Code · cua-driver · Playwright 验收"]
+  end
+
+  CP <== "X25519 + Ed25519 端到端加密" ==> CF["自有 Cloudflare Durable Objects<br/>（你的免费套餐 · 中继仅见密文）"]
+  CF <== "零 VPN · 5G / 家庭 Wi-Fi" ==> M["手机端 2.0 PWA<br/>实时星图 · 加密语音派活 · 一键审批"]
+```
 
 ---
 
@@ -112,7 +152,7 @@
 
 ## Agent 优先上手（无需手敲配置）
 
-不用翻十几页文档手写 Bot Prompt 或折腾 Cloudflare 配置。直接把下面任意机器可读协议交给 **Antigravity**、**Claude Code** 或 **Codex** 即可：
+不用翻十几页文档手写 Bot Prompt 或折腾 Cloudflare 配置。直接把下面任意机器可读协议交给 **Claude Code**、**Codex** 或 **Antigravity** 即可：
 
 | 目标 | 发给你的 AI Agent | 自动完成的事 |
 | :--- | :--- | :--- |
@@ -125,8 +165,8 @@
 ## 更多开箱即用能力
 
 - **7 天只读工作流与组织诊断**：基于真实 GitHub 交付、返工率、A2A 瓶颈与提示词膨胀做减法式诊断——团队健康时不硬凑建议，发现真实瓶颈时支持一键落地修复。
-- **成员空间隔离 · Bot 可见性随时可切**：随时在「私有」与「内网可见」之间切换单个 Bot；成员空间彼此隔离，公共 Bot 照常跨机 A2A 协作。
-- **原生电脑操控 & 无头网页验收浏览器**：内置 `cua-driver` MCP（后台操控桌面应用与隔离 Chromium，不抢鼠标焦点）+ 可选无头 **Playwright `browser` MCP**（`--browser`），在 macOS 与无头 Linux 上均支持 DOM/悬停实测、捕获 Console 报错、抓包与截屏验收。
+- **成员空间隔离 · Bot 可见性随时可切**：随时在「私有」与「内网可见」之间切换单个 Bot；成员空间彼此隔离并支持独立 Git/`gh` 身份绑定，公共 Bot 照常跨机 A2A 协作。
+- **原生电脑操控 &amp; 无头网页验收浏览器**：内置 `cua-driver` MCP（后台操控桌面应用与隔离 Chromium，不抢鼠标焦点）+ 可选无头 **Playwright `browser` MCP**（`--browser`），在 macOS 与无头 Linux 上均支持 DOM/悬停实测、捕获 Console 报错、抓包与截屏验收。
 - **旁路只读聊天（Side Chat）**：Agent 正在跑重任务时随时只读询问进度或查记忆文件，不打断当前轮次。
 - **普通成员自助绑手机**：不再需要管理员逐个发码——任意成员在桌面端点「手机端」登录后即可自助生成 5 分钟一次性 E2EE 配对二维码。
 - **热记忆瘦身护栏**：每个常驻 Bot 维护精简的 `SOUL.md` + `memory/`（严控 ≤ 16 KB），已关单记录定期自动归档，防止上下文膨胀降智。
@@ -138,23 +178,35 @@
 直接复用本机已有 CLI 订阅——无需中转 Key，零 Token 加价。
 
 <p>
-  <kbd>Antigravity（Gemini / Claude / GPT）</kbd> &nbsp;
+  <kbd>Claude Code</kbd> &nbsp;
   <kbd>OpenAI Codex CLI</kbd> &nbsp;
-  <kbd>Claude Code</kbd>
+  <kbd>Antigravity（Gemini / Claude / GPT）</kbd>
 </p>
 
 ---
 
-## 安装与部署
+## 安装与平台支持
 
-### 桌面端 — macOS（Apple Silicon &amp; Intel）
+| 平台 | 目标架构 | 当前状态 | 安装方式 |
+| :--- | :--- | :---: | :--- |
+| **macOS 桌面端** | Apple Silicon (`arm64`) | ✅ 已发布 | [官网下载 `.dmg`](https://amesh.dev) / [GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest) |
+| **macOS 无头节点 CLI** | Apple Silicon (`arm64`) | ✅ 已发布 | `curl -fsSL https://amesh.dev/install.sh \| sh` |
+| **手机端 2.0** | iOS &amp; Android (E2EE PWA) | ✅ 已发布 | 桌面端扫码直连（零 VPN） |
+| **Linux / Intel Mac / Windows** | `linux-x64`, `linux-arm64`, `darwin-x64`, `win32-x64` | 🚧 CI 接入中 | `v1.0.x` 将通过多平台自动构建补齐 |
 
-- 从 **[amesh.dev](https://amesh.dev)** 或 **[GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest)** 下载安装包
-- 首次启动自动拉起本机节点、同步 `mesh` CLI 并自动安装 `$agentmesh` Skill。
+### 1. 桌面端 — macOS（Apple Silicon）
 
-### 无头算力节点 — Linux &amp; macOS
+1. 从 **[amesh.dev](https://amesh.dev)** 或 **[GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest)** 下载 `A.ME-*-arm64.dmg`。
+2. 拖入 `/Applications`。
+3. 如首次打开遇到 macOS Gatekeeper 提示（Apple 公证流程接入前），在终端执行：
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/A.ME.app
+   ```
+4. 首次启动自动拉起本机脱离式节点、同步 `mesh` CLI 并自动安装 `$agentmesh` Skill。
 
-一行安装（自动携带并做 SHA-256 校验的 `mesh` 与 `cua-driver`）：
+### 2. 无头算力节点
+
+一行安装（自动下载 `mesh` 并做 SHA-256 校验安装 `cua-driver`）：
 
 ```bash
 curl -fsSL https://amesh.dev/install.sh | sh
@@ -166,12 +218,12 @@ curl -fsSL https://amesh.dev/install.sh | sh
 mesh node \
   --control ws://<host>:7878/ws/node \
   --token <join-token> \
-  --name "gpu-box" \
+  --name "worker-01" \
   --computer-use \
   --browser
 ```
 
-### 私有零 VPN 中继（Cloudflare 免费套餐即可）
+### 3. 私有零 VPN 中继（Cloudflare 免费套餐即可）
 
 ```bash
 mesh relay deploy --cluster-id <c-32hex>
@@ -181,13 +233,31 @@ mesh relay deploy --cluster-id <c-32hex>
 
 ---
 
-## 官网与更新源
+## 安全与隐私承诺
 
-本仓库托管 A.ME 官网（`amesh.dev`）、Agent 机器可读协议（`/migrate.md`、`/relay.md`、`/llms.txt`）、Cloudflare 边缘更新代理与发行包：
+- **100% 本地代码与订阅**：源码永远留在你的设备；A.ME 直接调用你本机已登录的 `claude`、`codex`、`antigravity` CLI，无云端代理、无 Token 加价。
+- **端到端加密异地漫游**：手机端 2.0 流量采用 **X25519 + Ed25519 E2EE**，中继部署在你自己的 Cloudflare 账号下（部署前可通过 `mesh relay export` 完整审查 Worker 源码）。
+- **产物可校验**：每个版本在 [`latest.json`](https://amesh.dev/updates/latest.json) 公布 SHA-256 校验值。
+
+完整安全模型与常见问题请查看 **[`SECURITY.md`](SECURITY.md)** 与 **[`FAQ.md`](FAQ.md)**。
+
+---
+
+## 社区、官网与更新源
 
 - 官网与快速上手：**[https://amesh.dev](https://amesh.dev)** · **[https://amesh.dev/guide](https://amesh.dev/guide)**
-- 稳定版清单：`https://amesh.dev/updates/latest.json`
-- 测试版清单：`https://amesh.dev/updates/latest-beta.json`
-- 版本历史：`https://amesh.dev/updates/releases.json`
-- 边缘下载代理：`https://amesh.dev/updates/download/<tag>/<filename>`
+- 更新清单：[`latest.json`](https://amesh.dev/updates/latest.json) · [`releases.json`](https://amesh.dev/updates/releases.json)
+- 配置交流与展示：**[GitHub Discussions](https://github.com/wp3xpp/A.ME/discussions)**
 - 问题反馈与建议：**[GitHub Issues](https://github.com/wp3xpp/A.ME/issues)**
+
+如果 A.ME 帮你摆脱了单机限流和 VPN 折腾，欢迎给本仓库点一颗 **⭐ Star** —— 你的支持会直接加速 Linux / Windows 产物、Apple 公证与更多引擎适配！
+
+<p align="center">
+  <a href="https://star-history.com/#wp3xpp/A.ME&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" width="680" />
+    </picture>
+  </a>
+</p>

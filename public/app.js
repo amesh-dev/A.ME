@@ -11,13 +11,14 @@
       navCli: "CLI & Deploy",
       navChangelog: "Changelog",
       navDownload: "Download",
+      navStar: "Star",
       heroTitle: 'Orchestrate Everything.<br /><em class="accent-shimmer">Command Anywhere.</em>',
       heroSub: "Unite Antigravity, Codex & Claude Code across your machines — live from desktop to pocket.",
       heroCta: "Download for macOS",
       heroTrust: "Local-first · BYO subscriptions · Zero-VPN E2EE",
       heroScroll: "A look inside",
       heroMigrateLink: "Migrate existing repo →",
-      heroGithub: "GitHub ↗",
+      heroGithub: "★ Star on GitHub ↗",
       stageTitle: "One live graph. <em>Desk to pocket.</em>",
       stageTab0: "Neural Graph",
       stageTab1: "Mobile 2.0",
@@ -107,6 +108,7 @@
       dlZip: "Archive (.zip)",
       dlGuideLink: "Quickstart & Migration →",
       dlChangelog: "Changelog →",
+      dlStar: "★ Star on GitHub",
       dlFeedback: "Issues ↗",
       dlLinuxLabel: "Linux / headless node CLI",
       dlVerifyToggle: "First-launch Gatekeeper command & SHA-256",
@@ -201,13 +203,14 @@
       navCli: "CLI 与部署",
       navChangelog: "更新日志",
       navDownload: "下载",
+      navStar: "Star",
       heroTitle: '多机编排。<br /><em class="accent-shimmer">随身掌控。</em>',
       heroSub: "跨机调度 Antigravity、Codex 与 Claude Code，桌面与手机端到端加密同频。",
       heroCta: "下载 macOS 版",
       heroTrust: "本地优先 · 复用已有订阅 · 零 VPN 端到端加密",
       heroScroll: "一探究竟",
       heroMigrateLink: "已有项目迁移指南 →",
-      heroGithub: "GitHub ↗",
+      heroGithub: "★ 给项目点 Star ↗",
       stageTitle: "一张星图，<em>双端同频。</em>",
       stageTab0: "神经星图",
       stageTab1: "手机端 2.0",
@@ -297,6 +300,7 @@
       dlZip: "下载 .zip 归档",
       dlGuideLink: "快速上手与迁移 →",
       dlChangelog: "更新日志 →",
+      dlStar: "★ 点 Star 支持",
       dlFeedback: "问题反馈 ↗",
       dlLinuxLabel: "Linux / 无头服务器节点一键安装",
       dlVerifyToggle: "首次打开命令与 SHA-256 校验值",
@@ -1192,6 +1196,40 @@ Export with \`--export-only\`, preserve \`new_sqlite_classes: ["ClusterRelayDO"]
     }
   }
 
+  async function hydrateStars() {
+    const els = document.querySelectorAll("[data-gh-stars]");
+    if (!els.length) return;
+    const repo = "wp3xpp/A.ME";
+    const cacheKey = `ame_gh_stars_${repo}`;
+    const formatStars = n => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n));
+    const apply = count => {
+      if (!Number.isFinite(count) || count < 25) return;
+      const text = formatStars(count);
+      els.forEach(el => {
+        el.textContent = text;
+        el.hidden = false;
+      });
+    };
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey) || "null");
+      if (cached && Date.now() - cached.ts < 600_000) {
+        apply(cached.count);
+        return;
+      }
+      const resp = await fetch(`https://api.github.com/repos/${repo}`, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      const count = Number(data?.stargazers_count);
+      if (Number.isFinite(count)) {
+        sessionStorage.setItem(cacheKey, JSON.stringify({ count, ts: Date.now() }));
+        apply(count);
+      }
+    } catch {}
+  }
+
   void hydrateLatest();
+  void hydrateStars();
   if (document.body.getAttribute("data-page") === "changelog") void hydrateChangelog();
 })();

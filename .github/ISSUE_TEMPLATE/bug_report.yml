@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug in A.ME Desktop, mesh CLI/node, Mobile 2.0, or Cloudflare Relay
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping improve A.ME! Please fill out the details below so we can reproduce and fix the issue quickly.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Desktop App (A.ME.app)
+        - Headless Node / mesh CLI
+        - Mobile 2.0 (E2EE PWA)
+        - BYO Cloudflare Relay
+        - Agent Protocols (/migrate.md, /relay.md)
+        - Installer (install.sh) / Releases
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: A.ME Version & OS
+      placeholder: "e.g. v1.0.0 · macOS 15.2 arm64 / Ubuntu 24.04 x64"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Agent Engine(s) Involved
+      placeholder: "e.g. Claude Code, Codex CLI, Antigravity"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Launch A.ME Desktop...
+        2. Run `mesh ...`
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / Screenshots
+      description: Please redact any join tokens or personal secrets before pasting.
+      render: shell
