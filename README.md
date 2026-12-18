@@ -191,9 +191,10 @@ Reuses your existing local CLI subscriptions — no proxy keys, no token markup.
 | Platform | Target | Status | How to Install |
 | :--- | :--- | :---: | :--- |
 | **macOS Desktop** | Apple Silicon (`arm64`) | ✅ Available | `brew install --cask --no-quarantine amesh-dev/tap/ame` or [`.dmg`](https://amesh.dev) |
-| **macOS Headless CLI** | Apple Silicon (`arm64`) | ✅ Available | `curl -fsSL https://amesh.dev/install.sh \| sh` |
+| **Linux Desktop** | `x86_64` (`.AppImage` / `.deb`) | ✅ Available | [GitHub Releases (`v1.1.0`)](https://github.com/amesh-dev/A.ME/releases/latest) |
+| **Headless Node CLI** | macOS (`arm64`), Linux (`x64` &amp; `arm64`) | ✅ Available | `curl -fsSL https://amesh.dev/install.sh \| sh` |
 | **Mobile 2.0** | iOS &amp; Android (E2EE PWA) | ✅ Available | Scan QR code in A.ME Desktop (Zero VPN) |
-| **Linux / Intel Mac / Windows** | `linux-x64`, `linux-arm64`, `darwin-x64`, `win32-x64` | 🚧 CI Rollout | Automated multi-platform CI builds rolling out in `v1.0.x` |
+| **Intel Mac / Windows** | `darwin-x64`, `win32-x64` | 🚧 Roadmap | Track &amp; upvote on [Roadmap Issue #2](https://github.com/amesh-dev/A.ME/issues/2) |
 
 ### 1. Desktop — macOS (Apple Silicon)
 

@@ -191,9 +191,10 @@ flowchart LR
 | 平台 | 目标架构 | 当前状态 | 安装方式 |
 | :--- | :--- | :---: | :--- |
 | **macOS 桌面端** | Apple Silicon (`arm64`) | ✅ 已发布 | `brew install --cask --no-quarantine amesh-dev/tap/ame` 或 [`.dmg`](https://amesh.dev) |
-| **macOS 无头节点 CLI** | Apple Silicon (`arm64`) | ✅ 已发布 | `curl -fsSL https://amesh.dev/install.sh \| sh` |
+| **Linux 桌面端** | `x86_64` (`.AppImage` / `.deb`) | ✅ 已发布 | [GitHub Releases (`v1.1.0`)](https://github.com/amesh-dev/A.ME/releases/latest) |
+| **无头算力节点 CLI** | macOS (`arm64`)、Linux (`x64` &amp; `arm64`) | ✅ 已发布 | `curl -fsSL https://amesh.dev/install.sh \| sh` |
 | **手机端 2.0** | iOS &amp; Android (E2EE PWA) | ✅ 已发布 | 桌面端扫码直连（零 VPN） |
-| **Linux / Intel Mac / Windows** | `linux-x64`, `linux-arm64`, `darwin-x64`, `win32-x64` | 🚧 CI 接入中 | `v1.0.x` 将通过多平台自动构建补齐 |
+| **Intel Mac / Windows** | `darwin-x64`, `win32-x64` | 🚧 路线图 | 前往 [Roadmap Issue #2](https://github.com/amesh-dev/A.ME/issues/2) 点 👍 催更 |
 
 ### 1. 桌面端 — macOS（Apple Silicon）
 

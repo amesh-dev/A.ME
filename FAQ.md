@@ -25,9 +25,9 @@ The core desktop app and Rust daemon (`mesh`) are currently **source-closed free
 
 ### Which platforms are supported?
 
-- **Desktop App (`A.ME.app`)**: macOS (Apple Silicon native; Intel x64, Linux, and Windows builds are rolling out via CI).
-- **Headless Compute Nodes (`mesh node`)**: macOS and Linux servers (`curl -fsSL https://amesh.dev/install.sh | sh`).
-- **Mobile 2.0**: iOS & Android via E2EE Web PWA (scan QR code in Desktop — no App Store install or VPN required).
+- **Desktop App (`A.ME`)**: macOS Apple Silicon (`brew install --cask --no-quarantine amesh-dev/tap/ame` or `.dmg`) and Linux `x86_64` (`.AppImage` &amp; `.deb` on [GitHub Releases](https://github.com/amesh-dev/A.ME/releases/latest)); Intel macOS and Windows are tracked on [Roadmap Issue #2](https://github.com/amesh-dev/A.ME/issues/2).
+- **Headless Compute Nodes (`mesh node`)**: macOS (`arm64`) and Linux (`x64` &amp; `arm64`) servers (`curl -fsSL https://amesh.dev/install.sh | sh`).
+- **Mobile 2.0**: iOS &amp; Android via E2EE Web PWA (scan QR code in Desktop — no App Store install or VPN required).
 
 ### Why does macOS Gatekeeper show a warning on first launch?
 
