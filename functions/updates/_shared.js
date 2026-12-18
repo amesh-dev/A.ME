@@ -1,4 +1,4 @@
-const DEFAULT_REPO = "wp3xpp/A.ME";
+const DEFAULT_REPO = "amesh-dev/A.ME";
 const ALLOWED_EXT = /\.(zip|dmg|AppImage|deb|exe|json|blockmap|tar\.gz|gz)$/i;
 
 export function getRepo(env) {

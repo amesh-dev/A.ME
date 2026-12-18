@@ -1,11 +1,11 @@
 blank_issues_enabled: true
 contact_links:
   - name: GitHub Discussions (Showcase, Workflows & Q&A)
-    url: https://github.com/wp3xpp/A.ME/discussions
+    url: https://github.com/amesh-dev/A.ME/discussions
     about: Share your multi-machine setup, resident bot prompts, or ask community questions.
   - name: Quickstart & Agent Migration Guide
     url: https://amesh.dev/guide
     about: Step-by-step onboarding, 5 production rules, and /migrate.md protocol.
   - name: Security & Privacy Model
-    url: https://github.com/wp3xpp/A.ME/blob/main/SECURITY.md
+    url: https://github.com/amesh-dev/A.ME/blob/main/SECURITY.md
     about: Learn how local-first execution and X25519 E2EE relay work, or report a vulnerability privately.

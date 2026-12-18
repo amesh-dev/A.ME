@@ -3,15 +3,15 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/wp3xpp/A.ME/stargazers"><img src="https://img.shields.io/github/stars/wp3xpp/A.ME?style=flat&amp;label=%E2%98%85%20Stars&amp;color=F43F5E" alt="GitHub stars" /></a>
-  <a href="https://github.com/wp3xpp/A.ME/releases"><img src="https://img.shields.io/github/v/release/wp3xpp/A.ME?style=flat&amp;color=6366F1" alt="Latest release" /></a>
+  <a href="https://github.com/amesh-dev/A.ME/stargazers"><img src="https://img.shields.io/github/stars/amesh-dev/A.ME?style=flat&amp;label=%E2%98%85%20Stars&amp;color=F43F5E" alt="GitHub stars" /></a>
+  <a href="https://github.com/amesh-dev/A.ME/releases"><img src="https://img.shields.io/github/v/release/amesh-dev/A.ME?style=flat&amp;color=6366F1" alt="Latest release" /></a>
   <a href="https://amesh.dev"><img src="https://img.shields.io/badge/website-amesh.dev-111827?style=flat" alt="Website: amesh.dev" /></a>
   <img src="https://img.shields.io/badge/%E6%9C%AC%E5%9C%B0%E4%BC%98%E5%85%88-%E5%85%8D%E8%B4%B9%20%C2%B7%20%E9%9B%B6API%E5%8A%A0%E4%BB%B7-10B981?style=flat" alt="本地优先、免费、零 API 加价" />
   <img src="https://img.shields.io/badge/%E6%89%8B%E6%9C%BA%E7%AB%AF%202.0-X25519%20E2EE-818CF8?style=flat" alt="手机端 2.0 X25519 端到端加密" />
 </p>
 
 <p align="center">
-  <sub><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="SECURITY.md">安全与隐私说明</a> · <a href="FAQ.md">常见问题 FAQ</a> · <a href="https://github.com/wp3xpp/A.ME/discussions">讨论区 Discussions</a></sub>
+  <sub><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="SECURITY.md">安全与隐私说明</a> · <a href="FAQ.md">常见问题 FAQ</a> · <a href="https://github.com/amesh-dev/A.ME/discussions">讨论区 Discussions</a></sub>
 </p>
 
 <h2 align="center">多机编排。随身掌控。</h2>
@@ -189,14 +189,22 @@ flowchart LR
 
 | 平台 | 目标架构 | 当前状态 | 安装方式 |
 | :--- | :--- | :---: | :--- |
-| **macOS 桌面端** | Apple Silicon (`arm64`) | ✅ 已发布 | [官网下载 `.dmg`](https://amesh.dev) / [GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest) |
+| **macOS 桌面端** | Apple Silicon (`arm64`) | ✅ 已发布 | `brew install --cask --no-quarantine amesh-dev/tap/ame` 或 [`.dmg`](https://amesh.dev) |
 | **macOS 无头节点 CLI** | Apple Silicon (`arm64`) | ✅ 已发布 | `curl -fsSL https://amesh.dev/install.sh \| sh` |
 | **手机端 2.0** | iOS &amp; Android (E2EE PWA) | ✅ 已发布 | 桌面端扫码直连（零 VPN） |
 | **Linux / Intel Mac / Windows** | `linux-x64`, `linux-arm64`, `darwin-x64`, `win32-x64` | 🚧 CI 接入中 | `v1.0.x` 将通过多平台自动构建补齐 |
 
 ### 1. 桌面端 — macOS（Apple Silicon）
 
-1. 从 **[amesh.dev](https://amesh.dev)** 或 **[GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest)** 下载 `A.ME-*-arm64.dmg`。
+**方式 A — Homebrew 一行安装（免 Gatekeeper 弹窗）：**
+
+```bash
+brew install --cask --no-quarantine amesh-dev/tap/ame
+```
+
+**方式 B — 直接下载 DMG 安装包：**
+
+1. 从 **[amesh.dev](https://amesh.dev)** 或 **[GitHub Releases](https://github.com/amesh-dev/A.ME/releases/latest)** 下载 `A.ME-*-arm64.dmg`。
 2. 拖入 `/Applications`。
 3. 如首次打开遇到 macOS Gatekeeper 提示（Apple 公证流程接入前），在终端执行：
    ```bash
@@ -247,17 +255,17 @@ mesh relay deploy --cluster-id <c-32hex>
 
 - 官网与快速上手：**[https://amesh.dev](https://amesh.dev)** · **[https://amesh.dev/guide](https://amesh.dev/guide)**
 - 更新清单：[`latest.json`](https://amesh.dev/updates/latest.json) · [`releases.json`](https://amesh.dev/updates/releases.json)
-- 配置交流与展示：**[GitHub Discussions](https://github.com/wp3xpp/A.ME/discussions)**
-- 问题反馈与建议：**[GitHub Issues](https://github.com/wp3xpp/A.ME/issues)**
+- 配置交流与展示：**[GitHub Discussions](https://github.com/amesh-dev/A.ME/discussions)**
+- 问题反馈与建议：**[GitHub Issues](https://github.com/amesh-dev/A.ME/issues)**
 
 如果 A.ME 帮你摆脱了单机限流和 VPN 折腾，欢迎给本仓库点一颗 **⭐ Star** —— 你的支持会直接加速 Linux / Windows 产物、Apple 公证与更多引擎适配！
 
 <p align="center">
-  <a href="https://star-history.com/#wp3xpp/A.ME&Date">
+  <a href="https://star-history.com/#amesh-dev/A.ME&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" />
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" width="680" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=amesh-dev/A.ME&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=amesh-dev/A.ME&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=amesh-dev/A.ME&type=Date" width="680" />
     </picture>
   </a>
 </p>

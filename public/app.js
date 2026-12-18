@@ -1199,7 +1199,7 @@ Export with \`--export-only\`, preserve \`new_sqlite_classes: ["ClusterRelayDO"]
   async function hydrateStars() {
     const els = document.querySelectorAll("[data-gh-stars]");
     if (!els.length) return;
-    const repo = "wp3xpp/A.ME";
+    const repo = "amesh-dev/A.ME";
     const cacheKey = `ame_gh_stars_${repo}`;
     const formatStars = n => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n));
     const apply = count => {

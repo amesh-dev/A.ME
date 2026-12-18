@@ -3,15 +3,15 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/wp3xpp/A.ME/stargazers"><img src="https://img.shields.io/github/stars/wp3xpp/A.ME?style=flat&amp;label=%E2%98%85%20Stars&amp;color=F43F5E" alt="GitHub stars" /></a>
-  <a href="https://github.com/wp3xpp/A.ME/releases"><img src="https://img.shields.io/github/v/release/wp3xpp/A.ME?style=flat&amp;color=6366F1" alt="Latest release" /></a>
+  <a href="https://github.com/amesh-dev/A.ME/stargazers"><img src="https://img.shields.io/github/stars/amesh-dev/A.ME?style=flat&amp;label=%E2%98%85%20Stars&amp;color=F43F5E" alt="GitHub stars" /></a>
+  <a href="https://github.com/amesh-dev/A.ME/releases"><img src="https://img.shields.io/github/v/release/amesh-dev/A.ME?style=flat&amp;color=6366F1" alt="Latest release" /></a>
   <a href="https://amesh.dev"><img src="https://img.shields.io/badge/website-amesh.dev-111827?style=flat" alt="Website: amesh.dev" /></a>
   <img src="https://img.shields.io/badge/local--first-free%20%C2%B7%200%25%20markup-10B981?style=flat" alt="Local-first, free, zero API markup" />
   <img src="https://img.shields.io/badge/Mobile%202.0-X25519%20E2EE-818CF8?style=flat" alt="Mobile 2.0 X25519 E2EE" />
 </p>
 
 <p align="center">
-  <sub><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="SECURITY.md">Security &amp; Privacy</a> · <a href="FAQ.md">FAQ</a> · <a href="https://github.com/wp3xpp/A.ME/discussions">Discussions</a></sub>
+  <sub><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="SECURITY.md">Security &amp; Privacy</a> · <a href="FAQ.md">FAQ</a> · <a href="https://github.com/amesh-dev/A.ME/discussions">Discussions</a></sub>
 </p>
 
 <h2 align="center">Orchestrate across machines. Command from anywhere.</h2>
@@ -189,14 +189,22 @@ Reuses your existing local CLI subscriptions — no proxy keys, no token markup.
 
 | Platform | Target | Status | How to Install |
 | :--- | :--- | :---: | :--- |
-| **macOS Desktop** | Apple Silicon (`arm64`) | ✅ Available | [Download `.dmg`](https://amesh.dev) / [GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest) |
+| **macOS Desktop** | Apple Silicon (`arm64`) | ✅ Available | `brew install --cask --no-quarantine amesh-dev/tap/ame` or [`.dmg`](https://amesh.dev) |
 | **macOS Headless CLI** | Apple Silicon (`arm64`) | ✅ Available | `curl -fsSL https://amesh.dev/install.sh \| sh` |
 | **Mobile 2.0** | iOS &amp; Android (E2EE PWA) | ✅ Available | Scan QR code in A.ME Desktop (Zero VPN) |
 | **Linux / Intel Mac / Windows** | `linux-x64`, `linux-arm64`, `darwin-x64`, `win32-x64` | 🚧 CI Rollout | Automated multi-platform CI builds rolling out in `v1.0.x` |
 
 ### 1. Desktop — macOS (Apple Silicon)
 
-1. Download **`A.ME-*-arm64.dmg`** from **[amesh.dev](https://amesh.dev)** or **[GitHub Releases](https://github.com/wp3xpp/A.ME/releases/latest)**.
+**Option A — Homebrew (1-line, zero Gatekeeper prompt):**
+
+```bash
+brew install --cask --no-quarantine amesh-dev/tap/ame
+```
+
+**Option B — Direct DMG Installer:**
+
+1. Download **`A.ME-*-arm64.dmg`** from **[amesh.dev](https://amesh.dev)** or **[GitHub Releases](https://github.com/amesh-dev/A.ME/releases/latest)**.
 2. Drag `A.ME.app` into `/Applications`.
 3. If macOS Gatekeeper flags the unsigned preview build on first launch, run:
    ```bash
@@ -247,17 +255,17 @@ Read the full architecture &amp; threat model in **[`SECURITY.md`](SECURITY.md)*
 
 - Website &amp; Quickstart: **[https://amesh.dev](https://amesh.dev)** · **[https://amesh.dev/guide](https://amesh.dev/guide)**
 - Release Feeds: [`latest.json`](https://amesh.dev/updates/latest.json) · [`releases.json`](https://amesh.dev/updates/releases.json)
-- Questions &amp; Setup Showcases: **[GitHub Discussions](https://github.com/wp3xpp/A.ME/discussions)**
-- Bug Reports &amp; Feature Requests: **[GitHub Issues](https://github.com/wp3xpp/A.ME/issues)**
+- Questions &amp; Setup Showcases: **[GitHub Discussions](https://github.com/amesh-dev/A.ME/discussions)**
+- Bug Reports &amp; Feature Requests: **[GitHub Issues](https://github.com/amesh-dev/A.ME/issues)**
 
 If A.ME helps you break free from single-machine rate limits, **please give this repository a ⭐ Star** — it directly helps us prioritize Linux/Windows builds, Apple notarization, and new engine adapters!
 
 <p align="center">
-  <a href="https://star-history.com/#wp3xpp/A.ME&Date">
+  <a href="https://star-history.com/#amesh-dev/A.ME&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date&theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" />
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wp3xpp/A.ME&type=Date" width="680" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=amesh-dev/A.ME&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=amesh-dev/A.ME&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=amesh-dev/A.ME&type=Date" width="680" />
     </picture>
   </a>
 </p>

@@ -7,7 +7,7 @@ set -euo pipefail
 #   MESH_VERSION=v1.0.0 curl -fsSL https://amesh.dev/install.sh | sh
 #   MESH_SKIP_CUA=1 curl -fsSL https://amesh.dev/install.sh | sh
 
-REPO="${MESH_REPO:-wp3xpp/A.ME}"
+REPO="${MESH_REPO:-amesh-dev/A.ME}"
 EDGE_ORIGIN="${MESH_EDGE_ORIGIN:-https://amesh.dev}"
 INSTALL_DIR="${MESH_INSTALL_DIR:-$HOME/.local/bin}"
 CUA_VERSION="${CUA_DRIVER_VERSION:-0.73.6}"
